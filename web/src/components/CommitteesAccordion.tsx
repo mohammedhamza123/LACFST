@@ -52,7 +52,7 @@ export default function CommitteesAccordion({ items }: { items: Committee[] }) {
           >
             <button
               type="button"
-              className="flex w-full items-start gap-4 p-5 text-right"
+              className="flex w-full items-start gap-4 p-5 text-start"
               aria-expanded={open}
               onClick={() => setOpenId(open ? null : item.id)}
             >

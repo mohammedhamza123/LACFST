@@ -1,6 +1,12 @@
 ---
-import EnPageShell from '../../components/EnPageShell.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TeamView from '../../components/TeamView.astro';
 import { t } from '../../i18n';
-const copy = t('en');
+
+const lang = 'en' as const;
+const copy = t(lang);
 ---
-<EnPageShell title={copy.teamTitle} eyebrow={copy.teamEyebrow} lead={copy.teamLead} />
+
+<BaseLayout lang={lang} title={copy.teamTitle} description={copy.teamLead}>
+  <TeamView lang={lang} />
+</BaseLayout>

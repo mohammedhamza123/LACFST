@@ -1,0 +1,52 @@
+---
+description: Keep LACFST fully bilingual (AR/EN) for every page and future content
+alwaysApply: true
+---
+
+# Bilingual site (AR / EN)
+
+Arabic is the default locale at `/`. English lives under `/en/...`. Never ship UI or page content in only one language.
+
+## Pattern for any new page
+
+1. Put shared markup in `web/src/components/*View.astro` (or reuse an existing view).
+2. Create thin wrappers:
+   - `web/src/pages/<slug>.astro` with `lang = 'ar'`
+   - `web/src/pages/en/<slug>.astro` with `lang = 'en'`
+3. Pass `lang` into the view and into `BaseLayout`.
+4. Use `localePath('/slug', lang)` and `withBase(...)` for links and assets — never hardcode `/en` only in one place.
+
+## Where strings live
+
+| Kind | Place |
+|------|--------|
+| Chrome / buttons / section labels | `web/src/i18n/ui.ts` (`t(lang).key`) — add **both** `ar` and `en` keys together |
+| Structured site/conference/home data | `web/src/i18n/content.ts` getters |
+| Members / committees / magazine / activities page | `web/src/i18n/members.ts`, `committees.ts`, `magazine.ts`, `activitiesPage.ts` |
+| One-off bilingual fields on JSON/MD | Arabic base key + `En` suffix (`title` / `titleEn`) via `field(lang, obj, 'title')` or `tx(lang, ar, en)` from `web/src/i18n/localize.ts` |
+
+Export new getters from `web/src/i18n/index.ts`.
+
+## News / Markdown content
+
+- Schema: `web/src/content.config.ts` — keep optional `titleEn`, `descriptionEn`, `tagsEn`.
+- Always fill English frontmatter when adding a post.
+- Body may stay Arabic for official statements; show `newsArabicNote` on EN detail pages until a full EN body exists.
+- List + detail routes must exist for both locales (`news/` and `en/news/`).
+
+## JSON data convention
+
+Prefer:
+
+```json
+{ "title": "عربي", "titleEn": "English", "summary": "...", "summaryEn": "..." }
+```
+
+Localize in a getter with `field()` / `tx()` — do not duplicate entire page trees of hardcoded Arabic in Astro files.
+
+## Checklist before finishing
+
+- [ ] EN page exists under `pages/en/`
+- [ ] No leftover Arabic-only strings in the shared view (except intentional official Arabic bodies)
+- [ ] Nav label in `ui.ts` if it is a new section
+- [ ] `LanguageSwitcher` / `localePath` still resolve the sibling URL

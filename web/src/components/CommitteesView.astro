@@ -1,0 +1,29 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import CommitteesAccordion from './CommitteesAccordion';
+import type { Lang } from '../i18n/config';
+import { getCommittees, t } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+const committees = getCommittees(lang);
+---
+
+<section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
+  <div class="container-site">
+    <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">{copy.committeesPageEyebrow}</p>
+    <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">
+      {copy.committeesPageTitle}
+    </h1>
+    <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">{copy.committeesPageLead}</p>
+  </div>
+</section>
+
+<section class="container-site py-16">
+  <SectionHeading title={copy.committeesHint} lead={copy.committeesHintLead} />
+  <CommitteesAccordion client:load items={committees} />
+</section>

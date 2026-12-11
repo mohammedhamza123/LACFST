@@ -1,6 +1,12 @@
 ---
-import EnPageShell from '../../components/EnPageShell.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CommitteesView from '../../components/CommitteesView.astro';
 import { t } from '../../i18n';
-const copy = t('en');
+
+const lang = 'en' as const;
+const copy = t(lang);
 ---
-<EnPageShell title={copy.committeesTitle} eyebrow={copy.committeesEyebrow} />
+
+<BaseLayout lang={lang} title={copy.committeesPageTitle} description={copy.committeesPageLead}>
+  <CommitteesView lang={lang} />
+</BaseLayout>

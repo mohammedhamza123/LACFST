@@ -1,10 +1,13 @@
 ---
 title: بيان بشأن البلاغات المتكررة عن انتشار روائح كبريتية وكيميائية في عدد من المدن الليبية
+titleEn: Statement on repeated reports of sulfurous and chemical odors in several Libyan cities
 description: دعوة عاجلة للتحقيق العلمي ورصد جودة الهواء وحماية الصحة العامة — زليتن، نوفمبر 2026.
+descriptionEn: An urgent call for scientific investigation, air-quality monitoring, and public-health protection — Zliten, November 2026.
 pubDate: 2026-12-12
 featured: true
 cover: /news/air-quality-statement-2026.jpg
 tags: ["بيان", "جودة الهواء", "الصحة العامة"]
+tagsEn: ["Statement", "Air quality", "Public health"]
 ---
 
 **زليتن – ليبيا | 22 نوفمبر 2026م**

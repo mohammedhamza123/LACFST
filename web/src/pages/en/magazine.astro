@@ -1,6 +1,12 @@
 ---
-import EnPageShell from '../../components/EnPageShell.astro';
-import { t } from '../../i18n';
-const copy = t('en');
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MagazineView from '../../components/MagazineView.astro';
+import { getMagazine } from '../../i18n';
+
+const lang = 'en' as const;
+const magazine = getMagazine(lang);
 ---
-<EnPageShell title={copy.magazineTitle} eyebrow={copy.magazineEyebrow} lead="Issue content is currently published in Arabic and will be expanded in English." />
+
+<BaseLayout lang={lang} title={magazine.title} description={magazine.description}>
+  <MagazineView lang={lang} />
+</BaseLayout>
