@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Icons from './icons/Icons.astro';
 import site from '../data/site.json';
 import logoCircular from '../assets/logo-circular.png';
+import { withBase } from '../lib/paths';
 ---
 
 <footer class="relative mt-20 overflow-hidden border-t border-brand-green/10 bg-gradient-to-b from-brand-green-deep to-brand-petrol-deep text-brand-cream dark:border-brand-gold/10">
@@ -36,11 +37,11 @@ import logoCircular from '../assets/logo-circular.png';
       <div>
         <h2 class="mb-4 font-display text-base font-bold text-brand-gold-soft">روابط سريعة</h2>
         <ul class="space-y-2 text-sm text-brand-cream/80">
-          <li><a class="hover:text-white" href="/about">من نحن</a></li>
-          <li><a class="hover:text-white" href="/team">الهيكل التنظيمي</a></li>
-          <li><a class="hover:text-white" href="/conference">المؤتمر</a></li>
-          <li><a class="hover:text-white" href="/magazine">المجلة</a></li>
-          <li><a class="hover:text-white" href="/contact">تواصل معنا</a></li>
+          <li><a class="hover:text-white" href={withBase('/about')}>من نحن</a></li>
+          <li><a class="hover:text-white" href={withBase('/team')}>الهيكل التنظيمي</a></li>
+          <li><a class="hover:text-white" href={withBase('/conference')}>المؤتمر</a></li>
+          <li><a class="hover:text-white" href={withBase('/magazine')}>المجلة</a></li>
+          <li><a class="hover:text-white" href={withBase('/contact')}>تواصل معنا</a></li>
         </ul>
       </div>
 

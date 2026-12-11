@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/paths';
 
 export async function getStaticPaths() {
   const posts = await getCollection('news');
@@ -16,7 +17,7 @@ const { Content } = await render(post);
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article class="container-site max-w-3xl py-16">
-    <a href="/news" class="text-sm font-semibold text-brand-green dark:text-brand-gold-soft">← العودة للأخبار</a>
+    <a href={withBase('/news')} class="text-sm font-semibold text-brand-green dark:text-brand-gold-soft">← العودة للأخبار</a>
     <time class="mt-6 block text-xs text-brand-gold-deep" datetime={post.data.pubDate.toISOString()}>
       {post.data.pubDate.toLocaleDateString('ar-LY', { year: 'numeric', month: 'long', day: 'numeric' })}
     </time>

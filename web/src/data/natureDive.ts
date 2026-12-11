@@ -14,6 +14,12 @@ export type NatureChapter = {
   end: number;
 };
 
+/** يحترم base الخاص بـ GitHub Pages (`/LACFST/`) والمحلي (`/`) */
+function publicUrl(path: string) {
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base}${path.replace(/^\//, '')}`;
+}
+
 /**
  * سلسلة متناسقة ومفهومة:
  * خريطة ليبيا الخضراء → مظلة الغابة → قمم الأشجار → ممر الغابة → المسار → الورقة → الشتلة → عودة
@@ -22,49 +28,49 @@ export type NatureChapter = {
 export const NATURE_SCENES: NatureScene[] = [
   {
     id: 1,
-    src: '/nature/dive-01-libya.jpg',
+    src: publicUrl('nature/dive-01-libya.jpg'),
     title: 'ليبيا الخضراء',
     line: 'وطن يتجه نحو اقتصاد منخفض الكربون',
     greenIndex: 72,
   },
   {
     id: 2,
-    src: '/nature/dive-02-canopy.jpg',
+    src: publicUrl('nature/dive-02-canopy.jpg'),
     title: 'غطاء أخضر',
     line: 'قياس البصمة الكربونية وحماية المناخ',
     greenIndex: 88,
   },
   {
     id: 3,
-    src: '/nature/dive-03-treetops.jpg',
+    src: publicUrl('nature/dive-03-treetops.jpg'),
     title: 'اقتراب من التفاصيل',
     line: 'قاعدة بيانات أدق… قرارات أوضح',
     greenIndex: 90,
   },
   {
     id: 4,
-    src: '/nature/dive-04-corridor.jpg',
+    src: publicUrl('nature/dive-04-corridor.jpg'),
     title: 'مسار التحول',
     line: 'بناء القدرات الوطنية خطوة بخطوة',
     greenIndex: 86,
   },
   {
     id: 5,
-    src: '/nature/dive-05-path.jpg',
+    src: publicUrl('nature/dive-05-path.jpg'),
     title: 'نحو المستقبل',
     line: 'طاقة متجددة وكفاءة في الموارد',
     greenIndex: 84,
   },
   {
     id: 6,
-    src: '/nature/dive-06-leaf.jpg',
+    src: publicUrl('nature/dive-06-leaf.jpg'),
     title: 'وعي ينمو',
     line: 'ثقافة الاستدامة في المجتمع',
     greenIndex: 92,
   },
   {
     id: 7,
-    src: '/nature/dive-07-seedling.jpg',
+    src: publicUrl('nature/dive-07-seedling.jpg'),
     title: 'بذرة الأثر',
     line: 'ابتكار وشراكات لأجيال قادمة',
     greenIndex: 80,

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Icons from '../components/icons/Icons.astro';
 import site from '../data/site.json';
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout title="من نحن" description={`رؤية ورسالة وأهداف ${site.nameAr}`}>
@@ -86,7 +87,7 @@ import site from '../data/site.json';
             <Icons name="mail" class="h-5 w-5 text-brand-gold" />
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
-          <a href="/team" class="btn-primary mt-4">اطّلع على الهيكل التنظيمي</a>
+          <a href={withBase('/team')} class="btn-primary mt-4">اطّلع على الهيكل التنظيمي</a>
         </div>
       </div>
     </div>

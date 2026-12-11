@@ -10,6 +10,7 @@ import {
 } from '../../data/natureDive';
 import { NatureMotion, NatureRenderer } from './engine';
 import site from '../../data/site.json';
+import { withBase } from '../../lib/paths';
 import './NatureDive.css';
 
 function wait(ms: number) {
@@ -228,18 +229,18 @@ export default function NatureDive() {
 
         <div className="ndive__ctas">
           <div className="ndive__ctas-right">
-            <a className="ndive__link" href="/about">
+            <a className="ndive__link" href={withBase('/about')}>
               عن الجمعية
             </a>
-            <a className="ndive__link" href="/conference">
+            <a className="ndive__link" href={withBase('/conference')}>
               المؤتمر العلمي
             </a>
           </div>
           <div className="ndive__ctas-left">
-            <a className="ndive__link" href="/activities">
+            <a className="ndive__link" href={withBase('/activities')}>
               برامجنا
             </a>
-            <a className="ndive__link" href="/contact">
+            <a className="ndive__link" href={withBase('/contact')}>
               انضم إلينا
             </a>
           </div>
