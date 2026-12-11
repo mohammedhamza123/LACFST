@@ -1,6 +1,6 @@
 /** Prefix site paths with Astro `base` (e.g. `/LACFST/` on GitHub Pages). */
 export function withBase(path = '/') {
-  const base = import.meta.env.BASE_URL || '/';
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
   if (!path || path === '/') return base;
   return `${base}${path.replace(/^\//, '')}`;
 }

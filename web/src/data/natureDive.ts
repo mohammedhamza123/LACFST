@@ -14,9 +14,9 @@ export type NatureChapter = {
   end: number;
 };
 
-/** يحترم base الخاص بـ GitHub Pages (`/LACFST/`) والمحلي (`/`) */
+/** يحترم base الخاص بـ GitHub Pages (`/LACFST`) والمحلي (`/`) */
 function publicUrl(path: string) {
-  const base = import.meta.env.BASE_URL || '/';
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
   return `${base}${path.replace(/^\//, '')}`;
 }
 
