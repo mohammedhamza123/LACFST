@@ -160,6 +160,35 @@ const conferenceEn = {
     note: 'Registration will open soon. Interested participants may contact us by email or phone.',
     email: 'libya218218@gmail.com',
   },
+  listing: [
+    {
+      id: 'air-quality-odors-2026',
+      title:
+        'Statement on repeated reports of sulfurous and chemical odors in several Libyan cities',
+      subtitle: 'Urgent call for scientific investigation, air-quality monitoring, and public-health protection',
+      date: '22–26 November 2026',
+      city: 'Zliten',
+      status: 'Official statement',
+      type: 'statement',
+      href: '/news/air-quality-odors-statement',
+      cover: '/news/air-quality-statement-2026.jpg',
+      summary:
+        'LACFST statement on repeated odor reports in Tripoli, calling for a national technical team, air-quality measurements, and public-health protection.',
+    },
+    {
+      id: 'energy-transition-2027',
+      title: 'International Scientific Conference on Energy Transition & Green Industry',
+      subtitle: 'From supply to localizing the renewable-energy industry',
+      date: '2027',
+      city: 'Misrata',
+      status: 'Coming soon',
+      type: 'conference',
+      href: '/conference#details',
+      cover: '',
+      summary:
+        'An international scientific platform on energy transition and green industry pathways.',
+    },
+  ],
   archive: [
     {
       title: 'Previous editions archive',

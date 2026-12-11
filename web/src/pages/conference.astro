@@ -5,17 +5,82 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Icons from '../components/icons/Icons.astro';
 import conference from '../data/conference.json';
 import site from '../data/site.json';
+import { localePath, withBase } from '../lib/paths';
 import confLogo from '../assets/conference/448a4ecb-5845-4055-a8cb-2f67b0125236.jpg';
 import confVisual from '../assets/conference/8673daa9-f97b-4011-be56-aacab471c80a.jpg';
 ---
 
 <BaseLayout lang="ar" title="المؤتمر" description={conference.title}>
-  <section class="relative overflow-hidden bg-gradient-to-bl from-brand-green via-brand-green-deep to-brand-petrol-deep py-20 text-white">
+  <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
+    <div class="container-site">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">الفعاليات والبيانات</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">
+        قائمة المؤتمرات
+      </h1>
+      <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">
+        البيانات الرسمية والمؤتمرات العلمية للجمعية، مرتبة بالأحدث أولًا.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-site py-16">
+    <SectionHeading title="القائمة" lead="البيان الأحدث يظهر أولًا، يليه المؤتمر العلمي القادم." />
+    <div class="space-y-5">
+      {
+        conference.listing.map((item, index) => (
+          <a
+            href={localePath(item.href, 'ar')}
+            class:list={[
+              'reveal group card-surface grid overflow-hidden transition hover:-translate-y-1 hover:shadow-glow md:grid-cols-[minmax(0,280px)_1fr]',
+              index === 0 && 'ring-1 ring-brand-gold/35',
+            ]}
+          >
+            <div class="min-h-[180px] bg-brand-sand/50 dark:bg-brand-petrol-deep/40">
+              {item.cover ? (
+                <img
+                  src={withBase(item.cover)}
+                  alt={item.title}
+                  class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+              ) : (
+                <div class="flex h-full min-h-[180px] items-center justify-center p-6">
+                  <Image src={confLogo} alt={item.title} class="max-h-36 w-auto object-contain" widths={[280, 420]} sizes="260px" />
+                </div>
+              )}
+            </div>
+            <div class="flex flex-col justify-center p-6 sm:p-8">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-brand-green px-2.5 py-0.5 text-[10px] font-bold text-white">{item.status}</span>
+                <span class="text-xs text-brand-gold-deep">
+                  {item.date} · {item.city}
+                </span>
+                {index === 0 && (
+                  <span class="rounded-full bg-brand-gold/20 px-2.5 py-0.5 text-[10px] font-bold text-brand-gold-deep">الأحدث</span>
+                )}
+              </div>
+              <h2 class="mt-3 font-display text-xl font-bold text-brand-green dark:text-brand-gold-soft sm:text-2xl">
+                {item.title}
+              </h2>
+              <p class="mt-2 text-sm font-semibold text-brand-petrol dark:text-brand-cream/85">{item.subtitle}</p>
+              <p class="mt-3 text-sm leading-8 text-[var(--muted)]">{item.summary}</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-green dark:text-brand-gold-soft">
+                {item.type === 'statement' ? 'اقرأ البيان كاملًا' : 'تفاصيل المؤتمر'}
+                <Icons name="arrow" class="h-4 w-4" />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="details" class="relative overflow-hidden bg-gradient-to-bl from-brand-green via-brand-green-deep to-brand-petrol-deep py-20 text-white">
     <div class="absolute inset-0 bg-hero-mesh opacity-70"></div>
     <div class="container-site relative grid items-center gap-10 lg:grid-cols-2">
       <div>
         <p class="text-xs font-semibold tracking-widest text-brand-gold-soft">{conference.status} · {conference.year} · {conference.city}</p>
-        <h1 class="mt-3 font-display text-3xl font-extrabold leading-snug sm:text-5xl">{conference.title}</h1>
+        <h2 class="mt-3 font-display text-3xl font-extrabold leading-snug sm:text-5xl">{conference.title}</h2>
         <p class="mt-4 text-lg text-brand-gold-soft">{conference.subtitle}</p>
         <p class="mt-4 text-sm leading-8 text-white/80">{conference.description}</p>
         <p class="mt-4 text-xs text-brand-gold/90">{conference.statusNote}</p>

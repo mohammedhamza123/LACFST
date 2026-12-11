@@ -1,30 +1,88 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
+import Icons from '../../components/icons/Icons.astro';
 import { getConference, t } from '../../i18n';
-import { localePath } from '../../lib/paths';
+import { localePath, withBase } from '../../lib/paths';
+import confLogo from '../../assets/conference/448a4ecb-5845-4055-a8cb-2f67b0125236.jpg';
 
 const lang = 'en' as const;
 const conference = getConference(lang);
 const copy = t(lang);
 ---
 
-<BaseLayout lang={lang} title={conference.title} description={conference.description}>
+<BaseLayout lang={lang} title={copy.nav.conference} description={conference.description}>
   <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
     <div class="container-site">
       <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">{copy.conferenceEyebrow}</p>
-      <h1 class="mt-2 max-w-4xl font-display text-3xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">
-        {conference.title}
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">
+        Conferences & statements
       </h1>
-      <p class="mt-3 text-lg text-brand-petrol dark:text-brand-cream/85">{conference.subtitle}</p>
-      <p class="mt-4 max-w-3xl text-sm leading-8 text-[var(--muted)]">{conference.description}</p>
-      <p class="mt-4 text-sm font-semibold text-brand-green dark:text-brand-gold-soft">
-        {conference.status} · {conference.year} · {conference.city}, {conference.country}
+      <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">
+        Official statements and scientific conferences of the association, newest first.
       </p>
     </div>
   </section>
 
   <section class="container-site py-16">
+    <SectionHeading title="Listing" lead="The latest statement appears first, followed by the upcoming conference." />
+    <div class="space-y-5">
+      {
+        conference.listing.map((item, index) => (
+          <a
+            href={localePath(item.href, item.type === 'statement' ? 'ar' : lang)}
+            class:list={[
+              'reveal group card-surface grid overflow-hidden transition hover:-translate-y-1 hover:shadow-glow md:grid-cols-[minmax(0,280px)_1fr]',
+              index === 0 && 'ring-1 ring-brand-gold/35',
+            ]}
+          >
+            <div class="min-h-[180px] bg-brand-sand/50 dark:bg-brand-petrol-deep/40">
+              {item.cover ? (
+                <img
+                  src={withBase(item.cover)}
+                  alt={item.title}
+                  class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+              ) : (
+                <div class="flex h-full min-h-[180px] items-center justify-center p-6">
+                  <Image src={confLogo} alt={item.title} class="max-h-36 w-auto object-contain" widths={[280, 420]} sizes="260px" />
+                </div>
+              )}
+            </div>
+            <div class="flex flex-col justify-center p-6 sm:p-8">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-brand-green px-2.5 py-0.5 text-[10px] font-bold text-white">{item.status}</span>
+                <span class="text-xs text-brand-gold-deep">
+                  {item.date} · {item.city}
+                </span>
+              </div>
+              <h2 class="mt-3 font-display text-xl font-bold text-brand-green dark:text-brand-gold-soft sm:text-2xl">
+                {item.title}
+              </h2>
+              <p class="mt-2 text-sm font-semibold text-brand-petrol dark:text-brand-cream/85">{item.subtitle}</p>
+              <p class="mt-3 text-sm leading-8 text-[var(--muted)]">{item.summary}</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-green dark:text-brand-gold-soft">
+                {item.type === 'statement' ? 'Read full statement (Arabic)' : 'Conference details'}
+                <Icons name="arrow" class="h-4 w-4" />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="details" class="container-site py-16">
+    <SectionHeading title={conference.title} lead={conference.subtitle} />
+    <p class="mx-auto mt-2 max-w-3xl text-center text-sm leading-8 text-[var(--muted)]">{conference.description}</p>
+    <p class="mt-4 text-center text-sm font-semibold text-brand-green dark:text-brand-gold-soft">
+      {conference.status} · {conference.year} · {conference.city}, {conference.country}
+    </p>
+  </section>
+
+  <section class="container-site pb-10">
     <SectionHeading title="Conference themes" />
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {

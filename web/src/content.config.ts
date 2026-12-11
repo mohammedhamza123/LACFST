@@ -8,6 +8,8 @@ const news = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     draft: z.boolean().default(false),
+    featured: z.boolean().default(false),
+    cover: z.string().optional(),
     tags: z.array(z.string()).default([]),
   }),
 });

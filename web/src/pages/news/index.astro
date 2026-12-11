@@ -2,10 +2,14 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
+import { localePath, withBase } from '../../lib/paths';
 
 const posts = (await getCollection('news'))
   .filter((p) => !p.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  .sort((a, b) => {
+    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+    return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  });
 ---
 
 <BaseLayout lang="ar" title="الأخبار" description="آخر أخبار وفعاليات الجمعية الليبية للبصمة الكربونية والتحول المستدام">
@@ -22,18 +26,43 @@ const posts = (await getCollection('news'))
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {
         posts.map((post) => (
-          <a href={`/news/${post.id}`} class="reveal card-surface group flex flex-col p-6 transition hover:-translate-y-1 hover:shadow-glow">
-            <time class="text-xs text-brand-gold-deep" datetime={post.data.pubDate.toISOString()}>
-              {post.data.pubDate.toLocaleDateString('ar-LY', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </time>
-            <h2 class="mt-3 font-display text-xl font-bold text-brand-green transition group-hover:text-brand-green-soft dark:text-brand-gold-soft">
-              {post.data.title}
-            </h2>
-            <p class="mt-3 flex-1 text-sm leading-8 text-[var(--muted)]">{post.data.description}</p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              {post.data.tags.map((tag) => (
-                <span class="rounded-full bg-brand-green/10 px-2.5 py-1 text-[11px] text-brand-green dark:bg-brand-gold/10 dark:text-brand-gold-soft">{tag}</span>
-              ))}
+          <a
+            href={localePath(`/news/${post.id}`, 'ar')}
+            class:list={[
+              'reveal card-surface group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-glow',
+              post.data.featured && 'md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.1fr_1fr]',
+            ]}
+          >
+            {post.data.cover && (
+              <div class:list={['overflow-hidden bg-brand-sand/40 dark:bg-brand-petrol-deep/40', post.data.featured ? 'min-h-[220px] lg:min-h-full' : 'aspect-[16/10]']}>
+                <img
+                  src={withBase(post.data.cover)}
+                  alt={post.data.title}
+                  class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex flex-wrap items-center gap-2">
+                <time class="text-xs text-brand-gold-deep" datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString('ar-LY', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+                {post.data.featured && (
+                  <span class="rounded-full bg-brand-green px-2.5 py-0.5 text-[10px] font-bold text-white">بيان بارز</span>
+                )}
+              </div>
+              <h2 class="mt-3 font-display text-xl font-bold text-brand-green transition group-hover:text-brand-green-soft dark:text-brand-gold-soft sm:text-2xl">
+                {post.data.title}
+              </h2>
+              <p class="mt-3 flex-1 text-sm leading-8 text-[var(--muted)]">{post.data.description}</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                {post.data.tags.map((tag) => (
+                  <span class="rounded-full bg-brand-green/10 px-2.5 py-1 text-[11px] text-brand-green dark:bg-brand-gold/10 dark:text-brand-gold-soft">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </a>
         ))
