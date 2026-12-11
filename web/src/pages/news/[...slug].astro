@@ -15,7 +15,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout lang="ar" title={post.data.title} description={post.data.description}>
   <article class="container-site max-w-3xl py-16">
     <a href={withBase('/news')} class="text-sm font-semibold text-brand-green dark:text-brand-gold-soft">← العودة للأخبار</a>
     <time class="mt-6 block text-xs text-brand-gold-deep" datetime={post.data.pubDate.toISOString()}>

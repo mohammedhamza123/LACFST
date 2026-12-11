@@ -89,12 +89,15 @@ export function mod(n: number, m: number) {
   return ((n % m) + m) % m;
 }
 
-export function chapterForIndex(index: number): NatureChapter {
+export function chapterForIndex(
+  index: number,
+  chapters: NatureChapter[] = NATURE_CHAPTERS,
+): NatureChapter {
   const i = mod(index, NATURE_COUNT);
-  for (const c of NATURE_CHAPTERS) {
+  for (const c of chapters) {
     if (i >= c.start && i <= c.end) return c;
   }
-  return NATURE_CHAPTERS[0];
+  return chapters[0];
 }
 
 export function greenAt(T: number): number {

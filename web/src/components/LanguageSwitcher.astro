@@ -1,0 +1,25 @@
+---
+import type { Lang } from '../i18n/config';
+import { localeMeta } from '../i18n/config';
+import { switchLocalePath } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const href = switchLocalePath(Astro.url.pathname, other);
+const label = localeMeta[other].label;
+---
+
+<a
+  href={href}
+  class="inline-flex h-10 items-center gap-1.5 rounded-xl border border-brand-green/15 bg-white/70 px-3 text-xs font-bold tracking-wide text-brand-green transition hover:border-brand-gold/40 hover:bg-brand-gold/10 dark:border-brand-gold/20 dark:bg-brand-petrol-deep/70 dark:text-brand-gold-soft"
+  hreflang={localeMeta[other].htmlLang}
+  lang={localeMeta[other].htmlLang}
+  aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
+>
+  <span aria-hidden="true">{localeMeta[other].short}</span>
+  <span class="hidden sm:inline">{label}</span>
+</a>

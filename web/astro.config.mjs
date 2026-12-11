@@ -16,13 +16,19 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: 'ar',
-        locales: { ar: 'ar-LY' },
+        locales: {
+          ar: 'ar-LY',
+          en: 'en-US',
+        },
       },
     }),
   ],
   i18n: {
     defaultLocale: 'ar',
-    locales: ['ar'],
+    locales: ['ar', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
   },
   vite: {
     build: {

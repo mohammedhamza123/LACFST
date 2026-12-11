@@ -1,44 +1,87 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   chapterForIndex,
   greenAt,
   mod,
-  NATURE_CHAPTERS,
   NATURE_COUNT,
-  NATURE_SCENES,
   type NatureChapter,
 } from '../../data/natureDive';
 import { NatureMotion, NatureRenderer } from './engine';
-import site from '../../data/site.json';
-import { withBase } from '../../lib/paths';
+import type { Lang } from '../../i18n/config';
+import { displayName, getNatureChapters, getNatureScenes, getSite } from '../../i18n';
+import { localePath } from '../../lib/paths';
 import './NatureDive.css';
 
 function wait(ms: number) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-export default function NatureDive() {
+const diveCopy = {
+  ar: {
+    aria: 'رحلة الجمعية نحو ليبيا منخفضة الكربون',
+    about: 'عن الجمعية',
+    conference: 'المؤتمر العلمي',
+    programs: 'برامجنا',
+    join: 'انضم إلينا',
+    nextAxis: 'المحور التالي',
+    nextAria: 'الانتقال إلى المحور التالي للجمعية',
+    meter: 'مؤشر التحول المستدام',
+    chairCta: 'كلمة رئيس مجلس الإدارة',
+    hint: 'مرّر لاستكشاف محاور الجمعية',
+  },
+  en: {
+    aria: 'The association’s journey toward a low-carbon Libya',
+    about: 'About',
+    conference: 'Scientific conference',
+    programs: 'Programs',
+    join: 'Join us',
+    nextAxis: 'Next focus',
+    nextAria: 'Go to the next association focus',
+    meter: 'Sustainable transition index',
+    chairCta: 'Chair’s message',
+    hint: 'Scroll to explore the association’s pillars',
+  },
+} as const;
+
+export default function NatureDive({ lang = 'ar' }: { lang?: Lang }) {
+  const scenes = useMemo(() => getNatureScenes(lang), [lang]);
+  const chapters = useMemo(() => getNatureChapters(lang), [lang]);
+  const site = useMemo(() => getSite(lang), [lang]);
+  const brand = displayName(lang);
+  const copy = diveCopy[lang];
+
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
   const motionRef = useRef<NatureMotion | null>(null);
   const rendererRef = useRef<NatureRenderer | null>(null);
-  const chapterRef = useRef<NatureChapter>(NATURE_CHAPTERS[0]);
+  const chapterRef = useRef<NatureChapter>(chapters[0]);
+  const chaptersRef = useRef(chapters);
+  const scenesRef = useRef(scenes);
   const chapterBusy = useRef(false);
   const hintHidden = useRef(false);
 
   const [ready, setReady] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
   const [hintGone, setHintGone] = useState(false);
-  const [chapter, setChapter] = useState(NATURE_CHAPTERS[0]);
+  const [chapter, setChapter] = useState(chapters[0]);
   const [chapterAnim, setChapterAnim] = useState<'', 'is-out', 'is-in'>('');
   const [cardAnim, setCardAnim] = useState<'', 'is-out', 'is-in'>('');
-  const [displayNext, setDisplayNext] = useState(NATURE_SCENES[1]);
+  const [displayNext, setDisplayNext] = useState(scenes[1]);
   const [green, setGreen] = useState(Math.round(greenAt(0)));
   const smoothGreen = useRef(greenAt(0));
   const cardBusy = useRef(false);
   const pendingNext = useRef(1);
   const pendingChapter = useRef<NatureChapter | null>(null);
+
+  chaptersRef.current = chapters;
+  scenesRef.current = scenes;
+
+  useEffect(() => {
+    chapterRef.current = chapters[0];
+    setChapter(chapters[0]);
+    setDisplayNext(scenes[1]);
+  }, [chapters, scenes]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -144,7 +187,7 @@ export default function NatureDive() {
         const target = pendingNext.current;
         setCardAnim('is-out');
         await wait(280);
-        setDisplayNext(NATURE_SCENES[target]);
+        setDisplayNext(scenesRef.current[target]);
         setCardAnim('is-in');
         await wait(420);
         setCardAnim('');
@@ -162,7 +205,7 @@ export default function NatureDive() {
         renderer.draw(motion.T, dt);
 
         const dom = mod(Math.floor(motion.T), NATURE_COUNT);
-        const ch = chapterForIndex(dom);
+        const ch = chapterForIndex(dom, chaptersRef.current);
         if (ch.label !== chapterRef.current.label) {
           void transitionChapter(ch);
         }
@@ -218,8 +261,8 @@ export default function NatureDive() {
   return (
     <section
       ref={rootRef}
-      className={`ndive${ready ? ' is-ready' : ''}`}
-      aria-label="رحلة الجمعية نحو ليبيا منخفضة الكربون"
+      className={`ndive${ready ? ' is-ready' : ''}${lang === 'en' ? ' is-en' : ''}`}
+      aria-label={copy.aria}
     >
       <canvas ref={canvasRef} className="ndive__canvas" aria-hidden="true" />
 
@@ -229,26 +272,26 @@ export default function NatureDive() {
 
         <div className="ndive__ctas">
           <div className="ndive__ctas-right">
-            <a className="ndive__link" href={withBase('/about')}>
-              عن الجمعية
+            <a className="ndive__link" href={localePath('/about', lang)}>
+              {copy.about}
             </a>
-            <a className="ndive__link" href={withBase('/conference')}>
-              المؤتمر العلمي
+            <a className="ndive__link" href={localePath('/conference', lang)}>
+              {copy.conference}
             </a>
           </div>
           <div className="ndive__ctas-left">
-            <a className="ndive__link" href={withBase('/activities')}>
-              برامجنا
+            <a className="ndive__link" href={localePath('/activities', lang)}>
+              {copy.programs}
             </a>
-            <a className="ndive__link" href={withBase('/contact')}>
-              انضم إلينا
+            <a className="ndive__link" href={localePath('/contact', lang)}>
+              {copy.join}
             </a>
           </div>
         </div>
 
         <div className="ndive__brand">
           <div className="ndive__abbr">{site.abbr}</div>
-          <h1 className="ndive__title">{site.nameAr}</h1>
+          <h1 className="ndive__title">{brand}</h1>
           <div className="ndive__sub">{site.tagline}</div>
         </div>
 
@@ -271,7 +314,7 @@ export default function NatureDive() {
           <button
             type="button"
             className={`ndive__card ndive__card--next ${cardAnim}`}
-            aria-label="الانتقال إلى المحور التالي للجمعية"
+            aria-label={copy.nextAria}
             onClick={() => {
               hintHidden.current = true;
               setHintGone(true);
@@ -279,7 +322,7 @@ export default function NatureDive() {
             }}
           >
             <div className="ndive__card-copy">
-              <div className="ndive__kicker">المحور التالي</div>
+              <div className="ndive__kicker">{copy.nextAxis}</div>
               <div className="ndive__card-title">{next.title}</div>
               <div className="ndive__card-line">{next.line}</div>
             </div>
@@ -302,7 +345,7 @@ export default function NatureDive() {
               {green}
               <span className="ndive__meter-unit">%</span>
             </div>
-            <div className="ndive__meter-sub">مؤشر التحول المستدام</div>
+            <div className="ndive__meter-sub">{copy.meter}</div>
           </div>
         </div>
 
@@ -316,7 +359,7 @@ export default function NatureDive() {
                 ?.scrollIntoView({ behavior: 'smooth' });
             }}
           >
-            كلمة رئيس مجلس الإدارة
+            {copy.chairCta}
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path
                 d="M7 2v9M3.5 7.5 7 11l3.5-3.5"
@@ -333,7 +376,7 @@ export default function NatureDive() {
           <div className="ndive__mouse">
             <div className="ndive__wheel" />
           </div>
-          <div className="ndive__hint-text">مرّر لاستكشاف محاور الجمعية</div>
+          <div className="ndive__hint-text">{copy.hint}</div>
         </div>
       </div>
 
@@ -341,7 +384,7 @@ export default function NatureDive() {
         <div className={`ndive__loader${ready ? ' is-done' : ''}`}>
           <div className="ndive__loader-inner">
             <div className="ndive__loader-mark">{site.abbr}</div>
-            <div className="ndive__loader-title">{site.nameAr}</div>
+            <div className="ndive__loader-title">{brand}</div>
             <div className="ndive__loader-tag">{site.tagline}</div>
             <div className="ndive__bar">
               <div ref={fillRef} className="ndive__fill" />

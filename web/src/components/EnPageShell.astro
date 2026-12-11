@@ -1,0 +1,57 @@
+---
+/**
+ * English shell for sections still primarily authored in Arabic.
+ * Keeps navigation/language switching working while content is localized.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n';
+import { localePath, pathWithoutLocale } from '../lib/paths';
+
+interface Props {
+  title: string;
+  eyebrow: string;
+  lead?: string;
+}
+
+const { title, eyebrow, lead } = Astro.props;
+const copy = t('en');
+---
+
+<BaseLayout lang="en" title={title} description={lead || title}>
+  <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
+    <div class="container-site">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">{eyebrow}</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">
+        {title}
+      </h1>
+      {
+        lead && (
+          <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">{lead}</p>
+        )
+      }
+    </div>
+  </section>
+  <section class="container-site py-16">
+    <div class="reveal card-surface mx-auto max-w-3xl p-8 text-center sm:p-10">
+      <p class="text-sm leading-8 text-[var(--muted)]">
+        This section is available in Arabic. Use the language switcher anytime, or continue from the English home, about, and contact pages.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href={localePath('/', 'en')} class="btn-primary">{copy.nav.home}</a>
+        <a href={localePath('/about', 'en')} class="btn-primary bg-brand-petrol">{copy.nav.about}</a>
+        <a href={localePath('/contact', 'en')} class="btn-primary bg-brand-gold text-brand-green-deep hover:bg-brand-gold-soft">
+          {copy.nav.contact}
+        </a>
+        <a
+          href={localePath(pathWithoutLocale(Astro.url.pathname), 'ar')}
+          class="rounded-xl border border-brand-green/20 px-4 py-2 text-sm font-semibold text-brand-green dark:border-brand-gold/30 dark:text-brand-gold-soft"
+        >
+          عرض النسخة العربية
+        </a>
+      </div>
+      <div class="mt-10 text-start">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeView from '../../components/HomeView.astro';
+import { displayName, getSite } from '../../i18n';
+
+const lang = 'en' as const;
+const site = getSite(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={displayName(lang)}
+  description={`${site.tagline} — ${site.nameEn}`}
+  immersive
+>
+  <HomeView lang={lang} />
+</BaseLayout>

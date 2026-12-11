@@ -3,7 +3,9 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AnimatedLeaves from '../components/AnimatedLeaves.astro';
-import site from '../data/site.json';
+import { defaultLang, localeMeta, type Lang } from '../i18n/config';
+import { displayName, getSite, t } from '../i18n';
+import { withBase } from '../lib/paths';
 
 interface Props {
   title?: string;
@@ -11,40 +13,55 @@ interface Props {
   image?: string;
   /** صفحة رئيسية بغوص طبيعي — الهيدر يظهر بعد التمرير */
   immersive?: boolean;
+  lang?: Lang;
 }
 
 const {
-  title = site.nameAr,
-  description = `${site.tagline}. ${site.slogan}`,
-  image = '/og-default.svg',
   immersive = false,
+  image = '/og-default.svg',
+  lang = defaultLang,
 } = Astro.props;
 
-const fullTitle = title === site.nameAr ? title : `${title} | ${site.abbr}`;
+const site = getSite(lang);
+const copy = t(lang);
+const brandName = displayName(lang);
+const meta = localeMeta[lang];
+
+const title = Astro.props.title ?? brandName;
+const description =
+  Astro.props.description ?? `${site.tagline}. ${site.slogan}`;
+
+const fullTitle = title === brandName ? title : `${title} | ${site.abbr}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image.startsWith('http') ? image : new URL(withBase(image).replace(/^\//, ''), Astro.site);
 ---
 
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang={meta.htmlLang} dir={meta.dir}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={site.nameAr} />
-    <meta name="keywords" content={`LACFST, البصمة الكربونية, التحول المستدام, ليبيا, زليتن, ${site.nameAr}, ${site.nameEn}`} />
+    <meta name="author" content={brandName} />
+    <meta
+      name="keywords"
+      content={`LACFST, carbon footprint, sustainable transition, Libya, Zliten, البصمة الكربونية, التحول المستدام, ${site.nameAr}, ${site.nameEn}`}
+    />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/favicon-64.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="ar" href={new URL(withBase('/'), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(withBase('/en/'), Astro.site)} />
+    <link rel="icon" type="image/png" href={withBase('/favicon-64.png')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ar_LY" />
+    <meta property="og:locale" content={meta.ogLocale} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={site.nameAr} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:site_name" content={brandName} />
+    <meta property="og:image" content={ogImage} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
@@ -53,7 +70,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
       rel="stylesheet"
     />
 
@@ -67,21 +84,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       })();
     </script>
   </head>
-  <body class:list={['min-h-screen', immersive && 'is-immersive']}>
+  <body class:list={['min-h-screen', immersive && 'is-immersive', lang === 'en' && 'is-en']}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-brand-gold focus:px-4 focus:py-2 focus:text-brand-green-deep"
     >
-      تخطّي إلى المحتوى
+      {copy.skipToContent}
     </a>
     {!immersive && <AnimatedLeaves />}
     <div id="site-header-wrap" class:list={[immersive && 'immersive-header']}>
-      <Header />
+      <Header lang={lang} />
     </div>
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
 
     <script>
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -89,7 +106,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       const reveal = () => {
         const nodes = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
 
-        // Stagger siblings inside the same parent grid/section
         const parents = new Set(nodes.map((n) => n.parentElement));
         parents.forEach((parent) => {
           if (!parent) return;
@@ -178,8 +194,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         opacity: 1;
         pointer-events: auto;
       }
-      body.is-immersive #main {
-        /* الغوص يملأ أول إطار */
+      body.is-en {
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      }
+      body.is-en .font-display,
+      body.is-en .section-title {
+        font-family: 'Source Serif 4', 'IBM Plex Sans', Georgia, serif;
       }
     </style>
   </body>

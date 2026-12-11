@@ -8,7 +8,7 @@ const posts = (await getCollection('news'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<BaseLayout title="الأخبار" description="آخر أخبار وفعاليات الجمعية الليبية للبصمة الكربونية والتحول المستدام">
+<BaseLayout lang="ar" title="الأخبار" description="آخر أخبار وفعاليات الجمعية الليبية للبصمة الكربونية والتحول المستدام">
   <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
     <div class="container-site">
       <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">المدونة</p>

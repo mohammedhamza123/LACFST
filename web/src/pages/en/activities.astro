@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Icons from '../../components/icons/Icons.astro';
+import { getActivities, t } from '../../i18n';
+import { localePath } from '../../lib/paths';
+
+const lang = 'en' as const;
+const activities = getActivities(lang);
+const copy = t(lang);
+---
+
+<BaseLayout lang={lang} title={copy.activitiesPageTitle} description={copy.activitiesLead}>
+  <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
+    <div class="container-site">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">{copy.activitiesPageEyebrow}</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">
+        {copy.activitiesPageTitle}
+      </h1>
+      <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">{copy.activitiesLead}</p>
+    </div>
+  </section>
+
+  <section class="container-site py-16">
+    <SectionHeading title={copy.activitiesTitle} />
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        activities.map((item) => (
+          <a href={localePath(item.href, lang)} class="reveal card-surface flex gap-4 p-6 hover:-translate-y-2">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.1rem] bg-brand-green/10 text-brand-green dark:bg-brand-gold/10 dark:text-brand-gold-soft">
+              <Icons name={item.icon} class="h-7 w-7" />
+            </span>
+            <span>
+              <span class="block font-display text-xl font-bold text-brand-green dark:text-brand-gold-soft">{item.title}</span>
+              <span class="mt-2 block text-sm leading-8 text-[var(--muted)]">{item.summary}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

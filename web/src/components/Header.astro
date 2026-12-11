@@ -1,23 +1,33 @@
 ---
 import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle';
-import site from '../data/site.json';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 import logoCircular from '../assets/logo-circular.png';
-import { pathWithoutBase, withBase } from '../lib/paths';
+import { defaultLang, type Lang } from '../i18n/config';
+import { displayName, getSite, t } from '../i18n';
+import { localePath, pathWithoutLocale } from '../lib/paths';
 
-const pathname = pathWithoutBase(Astro.url.pathname);
+interface Props {
+  lang?: Lang;
+}
+
+const lang = Astro.props.lang ?? defaultLang;
+const site = getSite(lang);
+const copy = t(lang);
+const brandName = displayName(lang);
+const pathname = pathWithoutLocale(Astro.url.pathname);
 
 const links = [
-  { path: '/', label: 'الرئيسية' },
-  { path: '/about', label: 'من نحن' },
-  { path: '/team', label: 'الهيكل والأعضاء' },
-  { path: '/committees', label: 'اللجان' },
-  { path: '/conference', label: 'المؤتمر' },
-  { path: '/activities', label: 'النشاطات' },
-  { path: '/magazine', label: 'المجلة' },
-  { path: '/news', label: 'الأخبار' },
-  { path: '/contact', label: 'تواصل معنا' },
-].map((link) => ({ ...link, href: withBase(link.path) }));
+  { path: '/', label: copy.nav.home },
+  { path: '/about', label: copy.nav.about },
+  { path: '/team', label: copy.nav.team },
+  { path: '/committees', label: copy.nav.committees },
+  { path: '/conference', label: copy.nav.conference },
+  { path: '/activities', label: copy.nav.activities },
+  { path: '/magazine', label: copy.nav.magazine },
+  { path: '/news', label: copy.nav.news },
+  { path: '/contact', label: copy.nav.contact },
+].map((link) => ({ ...link, href: localePath(link.path, lang) }));
 
 function isActive(path: string) {
   if (path === '/') return pathname === '/';
@@ -28,11 +38,11 @@ function isActive(path: string) {
 <header class="sticky top-0 z-50 border-b border-brand-green/10 bg-[var(--bg)]/85 backdrop-blur-xl dark:border-brand-gold/10">
   <div class="container-site">
     <div class="flex h-20 items-center justify-between gap-4">
-      <a href={withBase('/')} class="group flex items-center gap-3" aria-label={site.nameAr}>
+      <a href={localePath('/', lang)} class="group flex items-center gap-3" aria-label={brandName}>
         <span class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full shadow-soft ring-2 ring-brand-gold/45 transition duration-500 group-hover:scale-105 group-hover:ring-brand-gold">
           <Image
             src={logoCircular}
-            alt={site.nameAr}
+            alt={brandName}
             class="h-full w-full object-cover"
             widths={[48, 96, 128]}
             sizes="48px"
@@ -40,13 +50,15 @@ function isActive(path: string) {
         </span>
         <span class="hidden min-w-0 sm:block">
           <span class="block font-display text-sm font-bold leading-6 text-brand-green dark:text-brand-gold-soft sm:text-base">
-            {site.nameAr}
+            {lang === 'en' ? site.abbr : site.nameAr}
           </span>
-          <span class="block truncate text-[11px] text-[var(--muted)]">{site.abbr} · {site.city}</span>
+          <span class="block truncate text-[11px] text-[var(--muted)]">
+            {lang === 'en' ? site.nameEn : `${site.abbr} · ${site.city}`}
+          </span>
         </span>
       </a>
 
-      <nav class="hidden items-center gap-1 xl:flex" aria-label="القائمة الرئيسية">
+      <nav class="hidden items-center gap-1 xl:flex" aria-label={copy.navAria}>
         {
           links.map((link) => (
             <a
@@ -65,6 +77,7 @@ function isActive(path: string) {
       </nav>
 
       <div class="flex items-center gap-2">
+        <LanguageSwitcher lang={lang} />
         <ThemeToggle client:load />
         <button
           id="menu-toggle"
@@ -72,7 +85,9 @@ function isActive(path: string) {
           class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-green/15 bg-white/70 text-brand-green xl:hidden dark:border-brand-gold/20 dark:bg-brand-petrol-deep/70 dark:text-brand-gold-soft"
           aria-expanded="false"
           aria-controls="mobile-menu"
-          aria-label="فتح القائمة"
+          aria-label={copy.openMenu}
+          data-open-label={copy.openMenu}
+          data-close-label={copy.closeMenu}
         >
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
@@ -83,7 +98,7 @@ function isActive(path: string) {
   </div>
 
   <div id="mobile-menu" class="hidden border-t border-brand-green/10 bg-[var(--bg)] xl:hidden dark:border-brand-gold/10">
-    <nav class="container-site flex flex-col gap-1 py-3" aria-label="قائمة الجوال">
+    <nav class="container-site flex flex-col gap-1 py-3" aria-label={copy.mobileNavAria}>
       {
         links.map((link) => (
           <a
@@ -109,6 +124,8 @@ function isActive(path: string) {
   toggle?.addEventListener('click', () => {
     const open = menu?.classList.toggle('hidden') === false;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    const openLabel = toggle.getAttribute('data-open-label') || 'Open menu';
+    const closeLabel = toggle.getAttribute('data-close-label') || 'Close menu';
+    toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
   });
 </script>

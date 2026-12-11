@@ -1,9 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import Icons from './icons/Icons.astro';
-import site from '../data/site.json';
 import logoCircular from '../assets/logo-circular.png';
-import { withBase } from '../lib/paths';
+import { defaultLang, type Lang } from '../i18n/config';
+import { displayName, getSite, t } from '../i18n';
+import { localePath } from '../lib/paths';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang = Astro.props.lang ?? defaultLang;
+const site = getSite(lang);
+const copy = t(lang);
+const brandName = displayName(lang);
 ---
 
 <footer class="relative mt-20 overflow-hidden border-t border-brand-green/10 bg-gradient-to-b from-brand-green-deep to-brand-petrol-deep text-brand-cream dark:border-brand-gold/10">
@@ -19,15 +29,15 @@ import { withBase } from '../lib/paths';
           <span class="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-brand-gold/40 shadow-soft">
             <Image
               src={logoCircular}
-              alt={site.nameAr}
+              alt={brandName}
               class="h-full w-full object-cover"
               widths={[48, 96]}
               sizes="48px"
             />
           </span>
           <div>
-            <p class="font-display text-lg font-bold">{site.nameAr}</p>
-            <p class="text-xs text-brand-cream/70">{site.nameEn}</p>
+            <p class="font-display text-lg font-bold">{lang === 'en' ? site.nameEn : site.nameAr}</p>
+            <p class="text-xs text-brand-cream/70">{lang === 'en' ? site.nameAr : site.nameEn}</p>
           </div>
         </div>
         <p class="max-w-md text-sm leading-8 text-brand-cream/80">{site.slogan}</p>
@@ -35,18 +45,18 @@ import { withBase } from '../lib/paths';
       </div>
 
       <div>
-        <h2 class="mb-4 font-display text-base font-bold text-brand-gold-soft">روابط سريعة</h2>
+        <h2 class="mb-4 font-display text-base font-bold text-brand-gold-soft">{copy.footerQuick}</h2>
         <ul class="space-y-2 text-sm text-brand-cream/80">
-          <li><a class="hover:text-white" href={withBase('/about')}>من نحن</a></li>
-          <li><a class="hover:text-white" href={withBase('/team')}>الهيكل التنظيمي</a></li>
-          <li><a class="hover:text-white" href={withBase('/conference')}>المؤتمر</a></li>
-          <li><a class="hover:text-white" href={withBase('/magazine')}>المجلة</a></li>
-          <li><a class="hover:text-white" href={withBase('/contact')}>تواصل معنا</a></li>
+          <li><a class="hover:text-white" href={localePath('/about', lang)}>{copy.nav.about}</a></li>
+          <li><a class="hover:text-white" href={localePath('/team', lang)}>{copy.nav.team}</a></li>
+          <li><a class="hover:text-white" href={localePath('/conference', lang)}>{copy.nav.conference}</a></li>
+          <li><a class="hover:text-white" href={localePath('/magazine', lang)}>{copy.nav.magazine}</a></li>
+          <li><a class="hover:text-white" href={localePath('/contact', lang)}>{copy.nav.contact}</a></li>
         </ul>
       </div>
 
       <div>
-        <h2 class="mb-4 font-display text-base font-bold text-brand-gold-soft">تواصل</h2>
+        <h2 class="mb-4 font-display text-base font-bold text-brand-gold-soft">{copy.footerContact}</h2>
         <ul class="space-y-3 text-sm text-brand-cream/85">
           <li class="flex items-start gap-2">
             <Icons name="map" class="mt-0.5 h-5 w-5 text-brand-gold" />
@@ -67,13 +77,13 @@ import { withBase } from '../lib/paths';
           rel="noopener noreferrer"
           class="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm transition hover:border-brand-gold/50 hover:bg-white/10"
         >
-          فيسبوك
+          Facebook
         </a>
       </div>
     </div>
 
     <div class="mt-12 border-t border-white/10 pt-6 text-center text-xs text-brand-cream/60">
-      <p>© {new Date().getFullYear()} {site.abbr} — جميع الحقوق محفوظة.</p>
+      <p>© {new Date().getFullYear()} {site.abbr} — {copy.rights}</p>
     </div>
   </div>
 </footer>

@@ -1,7 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import message from '../data/chairmanMessage.json';
+import { defaultLang, type Lang } from '../i18n/config';
+import { getChairmanMessage } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang = Astro.props.lang ?? defaultLang;
+const message = getChairmanMessage(lang);
 
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.{jpg,jpeg,png,webp}', {
   eager: true,
@@ -41,7 +49,7 @@ const portrait = getImage(message.signatory.image);
 
     <article class="reveal mx-auto mt-10 max-w-4xl overflow-hidden rounded-[2rem] border border-brand-green/10 bg-white/90 shadow-card dark:border-brand-gold/10 dark:bg-brand-petrol-deep/45">
       <div class="grid gap-0 md:grid-cols-[minmax(0,220px)_1fr]">
-        <aside class="flex flex-col items-center justify-center gap-4 border-b border-brand-green/10 bg-brand-sand/70 px-6 py-8 text-center dark:border-brand-gold/10 dark:bg-brand-green-deep/35 md:border-b-0 md:border-l">
+        <aside class="flex flex-col items-center justify-center gap-4 border-b border-brand-green/10 bg-brand-sand/70 px-6 py-8 text-center dark:border-brand-gold/10 dark:bg-brand-green-deep/35 md:border-b-0 md:border-e">
           {
             portrait ? (
               <Image
@@ -53,7 +61,7 @@ const portrait = getImage(message.signatory.image);
               />
             ) : (
               <div class="flex h-36 w-36 items-center justify-center rounded-full bg-brand-green text-3xl font-bold text-white">
-                م
+                {lang === 'en' ? 'M' : 'م'}
               </div>
             )
           }
@@ -77,7 +85,7 @@ const portrait = getImage(message.signatory.image);
             {message.paragraphs.map((p) => <p>{p}</p>)}
           </div>
 
-          <ul class="mt-5 space-y-2.5 border-r-2 border-brand-gold/50 pr-4">
+          <ul class="mt-5 space-y-2.5 border-s-2 border-brand-gold/50 ps-4">
             {
               message.goals.map((goal) => (
                 <li class="text-sm leading-8 text-[var(--fg)] sm:text-[0.95rem]">{goal}</li>

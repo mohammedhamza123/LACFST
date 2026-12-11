@@ -2,17 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Icons from '../components/icons/Icons.astro';
-import site from '../data/site.json';
-import { withBase } from '../lib/paths';
+import { getSite, t } from '../i18n';
+import { localePath } from '../lib/paths';
+
+const lang = 'ar' as const;
+const site = getSite(lang);
+const copy = t(lang);
 ---
 
-<BaseLayout title="من نحن" description={`رؤية ورسالة وأهداف ${site.nameAr}`}>
+<BaseLayout lang={lang} title={copy.aboutTitle} description={`${copy.vision} & ${copy.mission} — ${site.nameAr}`}>
   <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
     <div class="container-site">
-      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">عن الجمعية</p>
-      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">من نحن</h1>
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">{copy.aboutEyebrow}</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">
+        {copy.aboutTitle}
+      </h1>
       <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">
-        {site.nameAr} ({site.nameEn}) — مقرها الرئيسي في مدينة زليتن، ليبيا.
+        {site.nameAr} ({site.nameEn}) — {site.address}
       </p>
     </div>
   </section>
@@ -21,12 +27,12 @@ import { withBase } from '../lib/paths';
     <div class="reveal grid gap-6 lg:grid-cols-2">
       <article class="card-surface islamic-frame p-8">
         <Icons name="leaf" class="mb-4 h-9 w-9 text-brand-green" />
-        <h2 class="font-display text-2xl font-bold text-brand-green dark:text-brand-gold-soft">الرؤية</h2>
+        <h2 class="font-display text-2xl font-bold text-brand-green dark:text-brand-gold-soft">{copy.vision}</h2>
         <p class="mt-4 text-sm leading-8 text-[var(--muted)] sm:text-base">{site.vision}</p>
       </article>
       <article class="card-surface islamic-frame p-8">
         <Icons name="research" class="mb-4 h-9 w-9 text-brand-petrol" />
-        <h2 class="font-display text-2xl font-bold text-brand-green dark:text-brand-gold-soft">الرسالة</h2>
+        <h2 class="font-display text-2xl font-bold text-brand-green dark:text-brand-gold-soft">{copy.mission}</h2>
         <p class="mt-4 text-sm leading-8 text-[var(--muted)] sm:text-base">{site.mission}</p>
       </article>
     </div>
@@ -34,12 +40,14 @@ import { withBase } from '../lib/paths';
 
   <section class="bg-brand-sand/50 py-16 dark:bg-brand-petrol-deep/30">
     <div class="container-site">
-      <SectionHeading title="الأهداف الرئيسية" lead="ستة أهداف توجه عمل الجمعية على المستوى الوطني." />
+      <SectionHeading title={copy.mainGoals} lead={copy.mainGoalsLead} />
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {
           site.goals.map((goal, i) => (
             <article class="reveal card-surface flex gap-4 p-5">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green text-sm font-bold text-white">{i + 1}</span>
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green text-sm font-bold text-white">
+                {i + 1}
+              </span>
               <p class="text-sm leading-8 text-[var(--fg)]">{goal}</p>
             </article>
           ))
@@ -49,7 +57,7 @@ import { withBase } from '../lib/paths';
   </section>
 
   <section class="container-site py-16">
-    <SectionHeading title="الأهداف الاستراتيجية" />
+    <SectionHeading title={copy.strategicGoals} />
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         site.strategicGoals.map((goal) => (
@@ -68,10 +76,8 @@ import { withBase } from '../lib/paths';
     <div class="reveal card-surface overflow-hidden">
       <div class="grid lg:grid-cols-2">
         <div class="bg-gradient-to-bl from-brand-green to-brand-petrol p-8 text-white sm:p-10">
-          <h2 class="font-display text-2xl font-bold">نبذة عن المقر</h2>
-          <p class="mt-4 text-sm leading-8 text-white/85">
-            تنطلق الجمعية من مدينة زليتن كمقر رئيسي، لتعمل كمرجعية وطنية في قياس وإدارة البصمة الكربونية ودعم التحول المستدام في ليبيا عبر البحث والتدريب والشراكات.
-          </p>
+          <h2 class="font-display text-2xl font-bold">{copy.hqTitle}</h2>
+          <p class="mt-4 text-sm leading-8 text-white/85">{copy.hqBody}</p>
           <p class="mt-6 font-display text-brand-gold-soft">{site.slogan}</p>
         </div>
         <div class="space-y-4 p-8 sm:p-10">
@@ -80,14 +86,10 @@ import { withBase } from '../lib/paths';
             <span>{site.address}</span>
           </p>
           <p class="flex items-center gap-3 text-sm">
-            <Icons name="phone" class="h-5 w-5 text-brand-gold" />
-            <a dir="ltr" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
-          </p>
-          <p class="flex items-center gap-3 text-sm">
             <Icons name="mail" class="h-5 w-5 text-brand-gold" />
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
-          <a href={withBase('/team')} class="btn-primary mt-4">اطّلع على الهيكل التنظيمي</a>
+          <a href={localePath('/team', lang)} class="btn-primary mt-4">{copy.viewTeam}</a>
         </div>
       </div>
     </div>
