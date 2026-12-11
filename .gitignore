@@ -25,3 +25,9 @@ npm-debug.log*
 
 # Vite
 **/.vite/
+
+# Local source folders (not part of the built site)
+.cursor/
+imeg/
+الاعضاء/
+الموتمرات _القادمة_في2027_في_مصراتة/
