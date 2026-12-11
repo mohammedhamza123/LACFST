@@ -310,10 +310,12 @@ export default function NatureDive() {
             type="button"
             className="ndive__explore-btn"
             onClick={() => {
-              document.getElementById('after-dive')?.scrollIntoView({ behavior: 'smooth' });
+              document
+                .getElementById('chairman-message')
+                ?.scrollIntoView({ behavior: 'smooth' });
             }}
           >
-            اكتشف رسالة الجمعية
+            كلمة رئيس مجلس الإدارة
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path
                 d="M7 2v9M3.5 7.5 7 11l3.5-3.5"

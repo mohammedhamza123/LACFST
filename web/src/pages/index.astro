@@ -5,6 +5,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Icons from '../components/icons/Icons.astro';
 import Counter from '../components/Counter';
 import NatureDive from '../components/NatureDive/NatureDive';
+import ChairmanMessage from '../components/ChairmanMessage.astro';
 import site from '../data/site.json';
 import activities from '../data/activities.json';
 import partners from '../data/partners.json';
@@ -20,6 +21,9 @@ import confLogo from '../assets/conference/448a4ecb-5845-4055-a8cb-2f67b0125236.
 >
   <!-- غوص طبيعي أخضر — نفس فكرة الحركة اللانهائية -->
   <NatureDive client:load />
+
+  <!-- كلمة رئيس مجلس الإدارة بمناسبة تدشين الموقع -->
+  <ChairmanMessage />
 
   <!-- Intro -->
   <section id="after-dive" class="container-site py-20">
