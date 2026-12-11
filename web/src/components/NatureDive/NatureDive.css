@@ -52,17 +52,15 @@
   background: linear-gradient(to top, rgba(7, 22, 17, 0.72), transparent);
 }
 
-/* Loader — branded opening beat */
+/* Loader */
 .ndive__loader {
   position: absolute;
   inset: 0;
   z-index: 20;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(45, 138, 92, 0.22), transparent 70%),
-    #071611;
-  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  background: #071611;
+  transition: opacity 0.9s ease;
   pointer-events: auto;
 }
 
@@ -75,68 +73,41 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
-  padding: 1.5rem;
-}
-
-.ndive__loader-logo {
-  width: clamp(5.5rem, 16vw, 7.5rem);
-  height: clamp(5.5rem, 16vw, 7.5rem);
-  object-fit: contain;
-  border-radius: 50%;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  transform: scale(0.88) translateY(10px);
-  animation: ndiveLogoIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  gap: 1.25rem;
 }
 
 .ndive__loader-mark {
   font-family: 'Noto Kufi Arabic', sans-serif;
   font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: 0.28em;
+  font-size: 1.35rem;
+  letter-spacing: 0.18em;
   color: #d4b56a;
-  opacity: 0;
-  transform: translateY(12px);
-  animation: ndiveFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
 }
 
 .ndive__loader-title {
   font-family: 'Noto Kufi Arabic', sans-serif;
   font-weight: 700;
-  font-size: clamp(1.05rem, 2.6vw, 1.45rem);
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
   text-align: center;
-  max-width: min(92vw, 26rem);
+  max-width: 22rem;
   line-height: 1.7;
-  opacity: 0;
-  transform: translateY(14px);
-  animation: ndiveFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
 }
 
 .ndive__loader-tag {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(212, 181, 106, 0.92);
+  color: #d4b56a;
   text-align: center;
-  max-width: 22rem;
-  line-height: 1.65;
-  opacity: 0;
-  transform: translateY(12px);
-  animation: ndiveFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+  max-width: 20rem;
+  line-height: 1.6;
 }
 
 .ndive__bar {
-  width: 168px;
+  width: 160px;
   height: 2px;
-  margin-top: 0.55rem;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.15);
   overflow: hidden;
   border-radius: 2px;
-  opacity: 0;
-  animation: ndiveFadeUp 0.7s ease 0.7s forwards;
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s ease;
 }
 
 .ndive__fill {
@@ -146,58 +117,14 @@
   transition: width 0.25s ease;
 }
 
-.ndive__loader.is-hold .ndive__bar {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-@keyframes ndiveLogoIn {
-  from {
-    opacity: 0;
-    transform: scale(0.88) translateY(10px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes ndiveFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Brand + chapter */
 .ndive__brand {
   position: absolute;
-  top: 1.15rem;
+  top: 1.35rem;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
   opacity: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition:
-    top 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.7s ease;
-}
-
-.ndive__logo {
-  width: 2.75rem;
-  height: 2.75rem;
-  object-fit: contain;
-  border-radius: 50%;
-  margin-bottom: 0.45rem;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
 }
 
 .ndive__abbr {
@@ -206,7 +133,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.28em;
   color: #d4b56a;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
 }
 
 .ndive__title {
@@ -221,7 +148,7 @@
 }
 
 .ndive__sub {
-  margin-top: 0.45rem;
+  margin-top: 0.55rem;
   font-size: clamp(0.72rem, 1.35vw, 0.88rem);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -664,47 +591,38 @@
   visibility: hidden;
 }
 
-/* Staged reveal: brand first → UI → live dive */
-.ndive.is-brand .ndive__brand,
-.ndive.is-ui .ndive__brand,
-.ndive.is-live .ndive__brand {
-  animation: ndiveRiseBrand 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+/* Reveal after load */
+.ndive.is-ready .ndive__brand,
+.ndive.is-ready .ndive__chapter,
+.ndive.is-ready .ndive__cards,
+.ndive.is-ready .ndive__ctas {
+  animation: ndiveRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.ndive.is-ui .ndive__chapter,
-.ndive.is-live .ndive__chapter {
-  animation: ndiveRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+.ndive.is-ready .ndive__brand {
+  animation-delay: 0.12s;
 }
-
-.ndive.is-ui .ndive__cards,
-.ndive.is-live .ndive__cards {
-  animation: ndiveRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+.ndive.is-ready .ndive__ctas {
+  animation-delay: 0.2s;
 }
-
-.ndive.is-ui .ndive__ctas,
-.ndive.is-live .ndive__ctas {
-  animation: ndiveRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+.ndive.is-ready .ndive__chapter {
+  animation-delay: 0.32s;
 }
-
-.ndive.is-ui .ndive__explore,
-.ndive.is-live .ndive__explore {
-  animation: ndiveRiseBrand 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+.ndive.is-ready .ndive__cards {
+  animation-delay: 0.45s;
 }
-
-.ndive.is-live .ndive__hint:not(.is-hidden) {
-  animation: ndiveRiseHint 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+.ndive.is-ready .ndive__hint:not(.is-hidden) {
+  animation: ndiveRiseHint 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
 }
 
 @keyframes ndiveRise {
   from {
     opacity: 0;
-    transform: translateY(16px);
-    filter: blur(2px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -719,16 +637,18 @@
   }
 }
 
+.ndive.is-ready .ndive__brand {
+  animation-name: ndiveRiseBrand;
+}
+
 @keyframes ndiveRiseBrand {
   from {
     opacity: 0;
-    transform: translate(-50%, 18px);
-    filter: blur(2px);
+    transform: translate(-50%, 14px);
   }
   to {
     opacity: 1;
     transform: translate(-50%, 0);
-    filter: blur(0);
   }
 }
 
@@ -740,6 +660,10 @@
   pointer-events: auto;
   opacity: 0;
   z-index: 3;
+}
+
+.ndive.is-ready .ndive__explore {
+  animation: ndiveRiseBrand 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
 }
 
 .ndive__explore-btn {

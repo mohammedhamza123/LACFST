@@ -27,9 +27,7 @@ export default function NatureDive() {
   const hintHidden = useRef(false);
 
   const [ready, setReady] = useState(false);
-  const [loaderFading, setLoaderFading] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
-  const [phase, setPhase] = useState<'load' | 'brand' | 'ui' | 'live'>('load');
   const [hintGone, setHintGone] = useState(false);
   const [chapter, setChapter] = useState(NATURE_CHAPTERS[0]);
   const [chapterAnim, setChapterAnim] = useState<'', 'is-out', 'is-in'>('');
@@ -53,16 +51,10 @@ export default function NatureDive() {
     rendererRef.current = renderer;
 
     let running = false;
-    let interactive = false;
     let last = performance.now();
     let raf = 0;
     let dragging = false;
     let lastY = 0;
-
-    // Hold still on first frame until the branded intro finishes
-    motion.paused = true;
-    motion.speed = 0;
-    motion.drift = 0;
 
     const hideHint = () => {
       if (hintHidden.current) return;
@@ -72,7 +64,6 @@ export default function NatureDive() {
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      if (!interactive) return;
       hideHint();
       let dy = e.deltaY;
       if (e.deltaMode === 1) dy *= 16;
@@ -82,7 +73,7 @@ export default function NatureDive() {
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (e.button !== 0 || !interactive) return;
+      if (e.button !== 0) return;
       dragging = true;
       lastY = e.clientY;
       canvas.classList.add('is-dragging');
@@ -91,7 +82,7 @@ export default function NatureDive() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!dragging || !interactive) return;
+      if (!dragging) return;
       const dy = e.clientY - lastY;
       lastY = e.clientY;
       motion.push(-dy * 0.0075);
@@ -108,7 +99,7 @@ export default function NatureDive() {
     };
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat || !interactive) return;
+      if (e.repeat) return;
       hideHint();
       if (e.code === 'ArrowDown' || e.code === 'PageDown') {
         e.preventDefault();
@@ -167,27 +158,22 @@ export default function NatureDive() {
       last = now;
       if (running) {
         motion.update(dt);
-      }
-      // Keep drawing the held first frame during intro, then live dive
-      if (running || renderer.slots[0]?.ready) {
         renderer.draw(motion.T, dt);
 
-        if (running && !motion.paused) {
-          const dom = mod(Math.floor(motion.T), NATURE_COUNT);
-          const ch = chapterForIndex(dom);
-          if (ch.label !== chapterRef.current.label) {
-            void transitionChapter(ch);
-          }
-
-          const ni = mod(dom + 1, NATURE_COUNT);
-          if (ni !== pendingNext.current) {
-            void swapCard(ni);
-          }
-
-          const target = greenAt(motion.T);
-          smoothGreen.current += (target - smoothGreen.current) * 0.12;
-          setGreen(Math.round(smoothGreen.current));
+        const dom = mod(Math.floor(motion.T), NATURE_COUNT);
+        const ch = chapterForIndex(dom);
+        if (ch.label !== chapterRef.current.label) {
+          void transitionChapter(ch);
         }
+
+        const ni = mod(dom + 1, NATURE_COUNT);
+        if (ni !== pendingNext.current) {
+          void swapCard(ni);
+        }
+
+        const target = greenAt(motion.T);
+        smoothGreen.current += (target - smoothGreen.current) * 0.12;
+        setGreen(Math.round(smoothGreen.current));
       }
       raf = requestAnimationFrame(frame);
     };
@@ -206,39 +192,13 @@ export default function NatureDive() {
       await renderer.preload((done, total) => {
         if (fillRef.current) fillRef.current.style.width = `${(done / total) * 100}%`;
       });
-
-      // 1) Brand beat — logo + title held on the loader
       setReady(true);
-      setPhase('brand');
-      await wait(1700);
-
-      // 2) Fade loader, reveal first scene still motionless
-      running = true;
-      setLoaderFading(true);
-      await wait(1200);
+      await wait(200);
       setLoaderDone(true);
-      await wait(250);
-
-      // 3) Bring in chapter / cards with staggered polish
-      setPhase('ui');
       setChapterAnim('is-in');
-      await wait(1000);
+      await wait(900);
       setChapterAnim('');
-      await wait(500);
-
-      // 4) Soft-start the dive drift
-      setPhase('live');
-      interactive = true;
-      if (!reduced) {
-        motion.paused = false;
-        motion.driftSign = 1;
-        motion.drift = 0.018;
-        motion.speed = 0.01;
-        await wait(700);
-        motion.drift = 0.032;
-      } else {
-        motion.paused = true;
-      }
+      running = true;
     })();
 
     return () => {
@@ -257,7 +217,7 @@ export default function NatureDive() {
   return (
     <section
       ref={rootRef}
-      className={`ndive${ready ? ' is-ready' : ''} is-${phase}`}
+      className={`ndive${ready ? ' is-ready' : ''}`}
       aria-label="رحلة الجمعية نحو ليبيا منخفضة الكربون"
     >
       <canvas ref={canvasRef} className="ndive__canvas" aria-hidden="true" />
@@ -286,14 +246,6 @@ export default function NatureDive() {
         </div>
 
         <div className="ndive__brand">
-          <img
-            className="ndive__logo"
-            src="/logo-circular.png"
-            alt=""
-            width={72}
-            height={72}
-            decoding="async"
-          />
           <div className="ndive__abbr">{site.abbr}</div>
           <h1 className="ndive__title">{site.nameAr}</h1>
           <div className="ndive__sub">{site.tagline}</div>
@@ -383,18 +335,8 @@ export default function NatureDive() {
       </div>
 
       {!loaderDone && (
-        <div
-          className={`ndive__loader${loaderFading ? ' is-done' : ''}${phase === 'brand' ? ' is-hold' : ''}`}
-        >
+        <div className={`ndive__loader${ready ? ' is-done' : ''}`}>
           <div className="ndive__loader-inner">
-            <img
-              className="ndive__loader-logo"
-              src="/logo-circular.png"
-              alt=""
-              width={120}
-              height={120}
-              decoding="async"
-            />
             <div className="ndive__loader-mark">{site.abbr}</div>
             <div className="ndive__loader-title">{site.nameAr}</div>
             <div className="ndive__loader-tag">{site.tagline}</div>
