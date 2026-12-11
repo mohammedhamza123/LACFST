@@ -1,0 +1,32 @@
+[
+  {
+    "id": "lsdr",
+    "name": "المركز الليبي لأبحاث التنمية المستدامة",
+    "placeholder": true
+  },
+  {
+    "id": "academy-ajdabiya",
+    "name": "الأكاديمية الليبية — فرع أجدابيا",
+    "placeholder": true
+  },
+  {
+    "id": "biotech",
+    "name": "المركز الليبي لبحوث التقنيات الحيوية",
+    "placeholder": true
+  },
+  {
+    "id": "solar",
+    "name": "المركز الليبي لبحوث ودراسات الطاقة الشمسية",
+    "placeholder": true
+  },
+  {
+    "id": "partner-5",
+    "name": "شريك مؤسسي [تجريبي]",
+    "placeholder": true
+  },
+  {
+    "id": "partner-6",
+    "name": "شريك دولي [تجريبي]",
+    "placeholder": true
+  }
+]

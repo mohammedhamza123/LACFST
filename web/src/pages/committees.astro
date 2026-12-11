@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CommitteesAccordion from '../components/CommitteesAccordion';
+import committees from '../data/committees.json';
+---
+
+<BaseLayout title="اللجان" description="اللجان التخصصية التسع للجمعية الليبية للبصمة الكربونية والتحول المستدام">
+  <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
+    <div class="container-site">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">العمل التخصصي</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">لجان الجمعية</h1>
+      <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">
+        تسع لجان متخصصة تغطي القياس والتحول والطاقة والتدريب والإعلام والشراكات والسياسات والابتكار والاقتصاد الأزرق.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-site py-16">
+    <SectionHeading title="اضغط على اللجنة لعرض مهامها" lead="واجهة تفاعلية لعرض اختصاصات كل لجنة." />
+    <CommitteesAccordion client:load items={committees} />
+  </section>
+</BaseLayout>

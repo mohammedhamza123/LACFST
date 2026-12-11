@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+
+const posts = (await getCollection('news'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="الأخبار" description="آخر أخبار وفعاليات الجمعية الليبية للبصمة الكربونية والتحول المستدام">
+  <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
+    <div class="container-site">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">المدونة</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">الأخبار</h1>
+      <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">تحديثات الفعاليات والمؤتمرات والإعلانات الرسمية.</p>
+    </div>
+  </section>
+
+  <section class="container-site py-16">
+    <SectionHeading title="أحدث المنشورات" />
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        posts.map((post) => (
+          <a href={`/news/${post.id}`} class="reveal card-surface group flex flex-col p-6 transition hover:-translate-y-1 hover:shadow-glow">
+            <time class="text-xs text-brand-gold-deep" datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('ar-LY', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </time>
+            <h2 class="mt-3 font-display text-xl font-bold text-brand-green transition group-hover:text-brand-green-soft dark:text-brand-gold-soft">
+              {post.data.title}
+            </h2>
+            <p class="mt-3 flex-1 text-sm leading-8 text-[var(--muted)]">{post.data.description}</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {post.data.tags.map((tag) => (
+                <span class="rounded-full bg-brand-green/10 px-2.5 py-1 text-[11px] text-brand-green dark:bg-brand-gold/10 dark:text-brand-gold-soft">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

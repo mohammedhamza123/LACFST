@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/icons/Icons.astro';
+import ContactForm from '../components/ContactForm';
+import site from '../data/site.json';
+---
+
+<BaseLayout title="تواصل معنا" description={`تواصل مع ${site.nameAr} في زليتن`}>
+  <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
+    <div class="container-site">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">اتصل بنا</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">تواصل معنا</h1>
+      <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">
+        نسعد بتواصلكم للشراكات والاستشارات والمشاركة في الفعاليات العلمية.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-site grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr]">
+    <div class="space-y-4">
+      <div class="reveal card-surface flex gap-4 p-5">
+        <Icons name="map" class="h-6 w-6 shrink-0 text-brand-gold" />
+        <div>
+          <h2 class="font-display font-bold text-brand-green dark:text-brand-gold-soft">العنوان</h2>
+          <p class="mt-1 text-sm leading-7 text-[var(--muted)]">{site.address}</p>
+        </div>
+      </div>
+      <div class="reveal card-surface flex gap-4 p-5">
+        <Icons name="phone" class="h-6 w-6 shrink-0 text-brand-gold" />
+        <div>
+          <h2 class="font-display font-bold text-brand-green dark:text-brand-gold-soft">الهاتف / واتساب</h2>
+          <a dir="ltr" class="mt-1 block text-sm" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+        </div>
+      </div>
+      <div class="reveal card-surface flex gap-4 p-5">
+        <Icons name="mail" class="h-6 w-6 shrink-0 text-brand-gold" />
+        <div>
+          <h2 class="font-display font-bold text-brand-green dark:text-brand-gold-soft">البريد الإلكتروني</h2>
+          <a class="mt-1 block text-sm" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+      <a
+        href={site.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="reveal card-surface flex items-center justify-between p-5 transition hover:shadow-glow"
+      >
+        <span>
+          <span class="block font-display font-bold text-brand-green dark:text-brand-gold-soft">فيسبوك</span>
+          <span class="text-xs text-[var(--muted)]">تابعوا صفحة الجمعية</span>
+        </span>
+        <Icons name="arrow" class="h-5 w-5 text-brand-gold" />
+      </a>
+
+      <div class="reveal overflow-hidden rounded-3xl border border-brand-green/10 shadow-card dark:border-brand-gold/10">
+        <iframe
+          title="خريطة زليتن"
+          class="h-64 w-full grayscale-[20%] contrast-125"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Zliten%2C%20Libya&t=&z=12&ie=UTF8&iwloc=&output=embed"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <ContactForm client:load email={site.email} />
+    </div>
+  </section>
+</BaseLayout>

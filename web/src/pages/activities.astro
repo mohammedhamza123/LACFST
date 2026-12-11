@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icons from '../components/icons/Icons.astro';
+
+import workshopImg from '../assets/gallery/0aaf839c-0679-4288-8bf2-a13a3b99c66d.jpg';
+---
+
+<BaseLayout title="النشاطات" description="ورش العمل والزيارات العلمية الميدانية للجمعية">
+  <section class="border-b border-brand-green/10 bg-gradient-to-b from-brand-sand to-transparent py-16 dark:border-brand-gold/10 dark:from-brand-petrol-deep/50">
+    <div class="container-site">
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-gold-deep">البرامج</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-brand-green dark:text-brand-gold-soft sm:text-5xl">النشاطات</h1>
+      <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">
+        ورش عمل أكاديمية وزيارات علمية ميدانية تدعم بناء القدرات ونشر ثقافة الاستدامة.
+      </p>
+    </div>
+  </section>
+
+  <section id="workshops" class="container-site py-16">
+    <SectionHeading title="ورش العمل" align="start" />
+    <article class="reveal card-surface overflow-hidden lg:grid lg:grid-cols-2">
+      <Image src={workshopImg} alt="ورشة أجدابيا" class="h-full min-h-[280px] w-full object-cover" />
+      <div class="p-8">
+        <p class="text-xs font-semibold text-brand-gold-deep">8–9 نوفمبر 2026 · أجدابيا</p>
+        <h2 class="mt-2 font-display text-2xl font-bold text-brand-green dark:text-brand-gold-soft">
+          الاحتراف في إعداد وكتابة الرسائل العلمية
+        </h2>
+        <p class="mt-3 text-sm leading-8 text-[var(--muted)]">
+          ورشة مقدَّمة لطلبة الماجستير والدكتوراه في أكاديمية الدراسات العليا — فرع أجدابيا، من الفكرة البحثية إلى الرسالة المتكاملة وفق المعايير الدولية (10 ساعات تدريبية).
+        </p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li class="flex gap-2"><Icons name="users" class="mt-0.5 h-4 w-4 text-brand-green" />الفئة: طلبة الماجستير والدكتوراه</li>
+          <li class="flex gap-2"><Icons name="map" class="mt-0.5 h-4 w-4 text-brand-green" />المكان: الأكاديمية الليبية — أجدابيا</li>
+          <li class="flex gap-2"><Icons name="research" class="mt-0.5 h-4 w-4 text-brand-green" />محاور: المنهجية، التحليل، APA7، أخلاقيات البحث</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="visits" class="bg-brand-sand/40 py-16 dark:bg-brand-petrol-deep/25">
+    <div class="container-site">
+      <SectionHeading title="الزيارات العلمية الميدانية" lead="ربط البحث العلمي بالواقع البيئي والتنموي." align="start" />
+      <div class="reveal card-surface p-8">
+        <p class="text-sm leading-8 text-[var(--muted)]">
+          تنظّم الجمعية زيارات علمية ميدانية إلى مواقع ومؤسسات ذات صلة بالبصمة الكربونية والطاقة والاستدامة، لتعزيز التعلم التطبيقي وبناء الشراكات المحلية.
+        </p>
+        <p class="mt-3 text-xs text-brand-gold-deep">[تجريبي] تفاصيل الجداول الميدانية القادمة ستُنشر هنا فور اعتمادها.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,186 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AnimatedLeaves from '../components/AnimatedLeaves.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** صفحة رئيسية بغوص طبيعي — الهيدر يظهر بعد التمرير */
+  immersive?: boolean;
+}
+
+const {
+  title = site.nameAr,
+  description = `${site.tagline}. ${site.slogan}`,
+  image = '/og-default.svg',
+  immersive = false,
+} = Astro.props;
+
+const fullTitle = title === site.nameAr ? title : `${title} | ${site.abbr}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.nameAr} />
+    <meta name="keywords" content={`LACFST, البصمة الكربونية, التحول المستدام, ليبيا, زليتن, ${site.nameAr}, ${site.nameEn}`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_LY" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.nameAr} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('lacfst-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if ((stored || (prefersDark ? 'dark' : 'light')) === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class:list={['min-h-screen', immersive && 'is-immersive']}>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-brand-gold focus:px-4 focus:py-2 focus:text-brand-green-deep"
+    >
+      تخطّي إلى المحتوى
+    </a>
+    {!immersive && <AnimatedLeaves />}
+    <div id="site-header-wrap" class:list={[immersive && 'immersive-header']}>
+      <Header />
+    </div>
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const reveal = () => {
+        const nodes = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+
+        // Stagger siblings inside the same parent grid/section
+        const parents = new Set(nodes.map((n) => n.parentElement));
+        parents.forEach((parent) => {
+          if (!parent) return;
+          const kids = Array.from(parent.children).filter((c) => c.classList.contains('reveal'));
+          kids.forEach((kid, i) => {
+            (kid as HTMLElement).style.setProperty('--reveal-delay', `${i * 90}ms`);
+          });
+        });
+
+        if (reduceMotion) {
+          nodes.forEach((n) => n.classList.add('is-visible'));
+          return;
+        }
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
+        );
+        nodes.forEach((n) => io.observe(n));
+      };
+
+      const parallax = () => {
+        if (reduceMotion) return;
+        const items = document.querySelectorAll<HTMLElement>('[data-parallax]');
+        if (!items.length) return;
+
+        let ticking = false;
+        const update = () => {
+          const y = window.scrollY;
+          items.forEach((el) => {
+            const speed = Number(el.dataset.parallax || 0.12);
+            el.style.transform = `translate3d(0, ${y * speed * 0.15}px, 0)`;
+          });
+          ticking = false;
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              requestAnimationFrame(update);
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+        update();
+      };
+
+      reveal();
+      parallax();
+
+      const headerWrap = document.getElementById('site-header-wrap');
+      if (headerWrap?.classList.contains('immersive-header')) {
+        const onScroll = () => {
+          const show = window.scrollY > window.innerHeight * 0.82;
+          headerWrap.classList.toggle('is-shown', show);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+    </script>
+
+    <style is:global>
+      .immersive-header {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        z-index: 50;
+        transform: translateY(-110%);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.4s ease;
+      }
+      .immersive-header.is-shown {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      body.is-immersive #main {
+        /* الغوص يملأ أول إطار */
+      }
+    </style>
+  </body>
+</html>

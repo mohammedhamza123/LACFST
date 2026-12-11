@@ -1,0 +1,239 @@
+---
+/**
+ * Professional floating / morphing leaf layer.
+ * Decorative only — aria-hidden, respects prefers-reduced-motion.
+ */
+const leaves = [
+  { id: 1, x: '6%', delay: '0s', duration: '18s', size: 54, variant: 'a', opacity: 0.55 },
+  { id: 2, x: '18%', delay: '2.2s', duration: '22s', size: 38, variant: 'b', opacity: 0.4 },
+  { id: 3, x: '32%', delay: '4.5s', duration: '16s', size: 46, variant: 'c', opacity: 0.5 },
+  { id: 4, x: '48%', delay: '1.1s', duration: '24s', size: 62, variant: 'a', opacity: 0.35 },
+  { id: 5, x: '62%', delay: '3.4s', duration: '19s', size: 42, variant: 'b', opacity: 0.48 },
+  { id: 6, x: '74%', delay: '5.8s', duration: '21s', size: 50, variant: 'c', opacity: 0.42 },
+  { id: 7, x: '86%', delay: '0.8s', duration: '17s', size: 36, variant: 'a', opacity: 0.38 },
+  { id: 8, x: '94%', delay: '6.5s', duration: '23s', size: 58, variant: 'b', opacity: 0.32 },
+  { id: 9, x: '12%', delay: '8s', duration: '20s', size: 44, variant: 'c', opacity: 0.28 },
+  { id: 10, x: '55%', delay: '9.5s', duration: '26s', size: 34, variant: 'a', opacity: 0.3 },
+];
+---
+
+<div class="leaf-field" aria-hidden="true">
+  {
+    leaves.map((leaf) => (
+      <div
+        class={`leaf-drift leaf-drift--${leaf.variant}`}
+        style={`--lx:${leaf.x};--ld:${leaf.delay};--lt:${leaf.duration};--ls:${leaf.size}px;--lo:${leaf.opacity}`}
+      >
+        <svg class="leaf-svg" viewBox="0 0 64 64" width={leaf.size} height={leaf.size}>
+          <defs>
+            <linearGradient id={`lg-${leaf.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2D8A5C" />
+              <stop offset="55%" stop-color="#0F5132" />
+              <stop offset="100%" stop-color="#C9A24B" stop-opacity="0.85" />
+            </linearGradient>
+          </defs>
+          <path
+            class="leaf-morph"
+            fill={`url(#lg-${leaf.id})`}
+            d="M32 6C44 14 52 26 50 40C48 52 40 58 32 60C24 58 16 52 14 40C12 26 20 14 32 6Z"
+          >
+            <animate
+              attributeName="d"
+              dur="8s"
+              repeatCount="indefinite"
+              values="
+                M32 6C44 14 52 26 50 40C48 52 40 58 32 60C24 58 16 52 14 40C12 26 20 14 32 6Z;
+                M32 4C48 12 56 28 52 42C48 54 40 60 32 62C24 60 16 54 12 42C8 28 16 12 32 4Z;
+                M32 8C42 16 50 24 48 40C46 52 38 56 32 58C26 56 18 52 16 40C14 24 22 16 32 8Z;
+                M32 6C44 14 52 26 50 40C48 52 40 58 32 60C24 58 16 52 14 40C12 26 20 14 32 6Z
+              "
+            />
+          </path>
+          <path
+            class="leaf-vein"
+            fill="none"
+            stroke="rgba(247,244,238,0.45)"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            d="M32 14C32 28 32 42 32 54M32 28C26 32 22 38 20 44M32 34C38 38 42 42 44 48"
+          />
+        </svg>
+      </div>
+    ))
+  }
+
+  <!-- Soft morphing accent leaves (corners) -->
+  <svg class="leaf-corner leaf-corner--tr" viewBox="0 0 120 120" width="140" height="140">
+    <path class="leaf-morph-accent" fill="rgba(45,138,92,0.16)" d="M90 10C110 30 118 58 108 82C98 104 74 112 52 104C28 94 14 70 22 46C30 22 62 -4 90 10Z" />
+  </svg>
+  <svg class="leaf-corner leaf-corner--bl" viewBox="0 0 120 120" width="160" height="160">
+    <path class="leaf-morph-accent leaf-morph-accent--alt" fill="rgba(201,162,75,0.12)" d="M20 100C0 78 -4 48 10 28C24 8 50 2 72 14C96 28 110 54 100 78C90 100 48 124 20 100Z" />
+  </svg>
+</div>
+
+<style>
+  .leaf-field {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .leaf-drift {
+    position: absolute;
+    top: -12%;
+    left: var(--lx);
+    width: var(--ls);
+    height: var(--ls);
+    opacity: var(--lo);
+    animation: leaf-fall var(--lt) linear var(--ld) infinite;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 8px 12px rgba(15, 81, 50, 0.12));
+  }
+
+  .leaf-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: leaf-sway 4.5s ease-in-out infinite;
+    transform-origin: 50% 20%;
+  }
+
+  .leaf-drift--b .leaf-svg {
+    animation-duration: 5.8s;
+    animation-direction: reverse;
+  }
+
+  .leaf-drift--c .leaf-svg {
+    animation-duration: 3.8s;
+  }
+
+  .leaf-morph {
+    transform-origin: center;
+    animation: leaf-shape 8s ease-in-out infinite;
+  }
+
+  .leaf-vein {
+    opacity: 0.7;
+  }
+
+  .leaf-corner {
+    position: absolute;
+    opacity: 0.9;
+    animation: leaf-breathe 10s ease-in-out infinite;
+  }
+
+  .leaf-corner--tr {
+    top: -20px;
+    inset-inline-end: -10px;
+  }
+
+  .leaf-corner--bl {
+    bottom: 8%;
+    inset-inline-start: -24px;
+    animation-delay: 2s;
+  }
+
+  .leaf-morph-accent {
+    transform-origin: center;
+    animation: leaf-morph-path 12s ease-in-out infinite;
+  }
+
+  .leaf-morph-accent--alt {
+    animation-delay: -4s;
+    animation-duration: 14s;
+  }
+
+  @keyframes leaf-fall {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+      opacity: 0;
+    }
+    8% {
+      opacity: var(--lo);
+    }
+    25% {
+      transform: translate3d(-18px, 28vh, 0) rotate(55deg) scale(1);
+    }
+    50% {
+      transform: translate3d(22px, 55vh, 0) rotate(120deg) scale(0.95);
+    }
+    75% {
+      transform: translate3d(-12px, 80vh, 0) rotate(200deg) scale(1.05);
+    }
+    92% {
+      opacity: var(--lo);
+    }
+    100% {
+      transform: translate3d(10px, 110vh, 0) rotate(280deg) scale(0.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes leaf-sway {
+    0%,
+    100% {
+      transform: rotate(-12deg) skewX(-2deg);
+    }
+    50% {
+      transform: rotate(14deg) skewX(2deg);
+    }
+  }
+
+  @keyframes leaf-shape {
+    0%,
+    100% {
+      d: path('M32 6C44 14 52 26 50 40C48 52 40 58 32 60C24 58 16 52 14 40C12 26 20 14 32 6Z');
+      transform: scale(1) rotate(0deg);
+    }
+    33% {
+      d: path('M32 4C48 12 56 28 52 42C48 54 38 60 32 62C26 60 16 54 12 42C8 28 16 12 32 4Z');
+      transform: scale(1.05) rotate(4deg);
+    }
+    66% {
+      d: path('M32 8C42 16 50 24 48 40C46 52 38 56 32 58C26 56 18 52 16 40C14 24 22 16 32 8Z');
+      transform: scale(0.96) rotate(-3deg);
+    }
+  }
+
+  @keyframes leaf-morph-path {
+    0%,
+    100% {
+      d: path('M90 10C110 30 118 58 108 82C98 104 74 112 52 104C28 94 14 70 22 46C30 22 62 -4 90 10Z');
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      d: path('M88 6C114 24 122 56 110 84C98 108 70 118 46 106C20 92 8 64 18 40C28 16 58 -6 88 6Z');
+      transform: scale(1.08) rotate(8deg);
+    }
+  }
+
+  @keyframes leaf-breathe {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.85;
+    }
+    50% {
+      transform: translate3d(0, 10px, 0) scale(1.06);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-field {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .leaf-drift:nth-child(n + 6) {
+      display: none;
+    }
+    .leaf-corner--bl {
+      width: 110px;
+      height: 110px;
+    }
+  }
+</style>

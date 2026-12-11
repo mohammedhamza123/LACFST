@@ -1,0 +1,20 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'start' | 'center';
+}
+const { eyebrow, title, lead, align = 'center' } = Astro.props;
+---
+
+<div class:list={['reveal mb-10 max-w-3xl', align === 'center' ? 'mx-auto text-center' : 'text-start']}>
+  {eyebrow && (
+    <p class="mb-2 text-xs font-semibold tracking-[0.2em] text-brand-gold-deep dark:text-brand-gold">
+      {eyebrow}
+    </p>
+  )}
+  <h2 class="section-title text-balance">{title}</h2>
+  <div class="leaf-divider"></div>
+  {lead && <p class="section-lead mx-auto">{lead}</p>}
+</div>

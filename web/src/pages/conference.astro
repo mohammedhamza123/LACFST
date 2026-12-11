@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icons from '../components/icons/Icons.astro';
+import conference from '../data/conference.json';
+import site from '../data/site.json';
+import confLogo from '../assets/conference/448a4ecb-5845-4055-a8cb-2f67b0125236.jpg';
+import confVisual from '../assets/conference/8673daa9-f97b-4011-be56-aacab471c80a.jpg';
+---
+
+<BaseLayout title="المؤتمر" description={conference.title}>
+  <section class="relative overflow-hidden bg-gradient-to-bl from-brand-green via-brand-green-deep to-brand-petrol-deep py-20 text-white">
+    <div class="absolute inset-0 bg-hero-mesh opacity-70"></div>
+    <div class="container-site relative grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="text-xs font-semibold tracking-widest text-brand-gold-soft">{conference.status} · {conference.year} · {conference.city}</p>
+        <h1 class="mt-3 font-display text-3xl font-extrabold leading-snug sm:text-5xl">{conference.title}</h1>
+        <p class="mt-4 text-lg text-brand-gold-soft">{conference.subtitle}</p>
+        <p class="mt-4 text-sm leading-8 text-white/80">{conference.description}</p>
+        <p class="mt-4 text-xs text-brand-gold/90">{conference.statusNote}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#register" class="btn-primary bg-brand-gold text-brand-green-deep hover:bg-brand-gold-soft">التسجيل</a>
+          <a href="#program" class="btn-secondary border-white/25 bg-white/10 text-white">البرنامج الزمني</a>
+        </div>
+      </div>
+      <div class="mx-auto max-w-md overflow-hidden rounded-[1.75rem] border border-white/20 bg-white/95 p-6 shadow-glow">
+        <Image src={confLogo} alt={conference.title} class="w-full object-contain" widths={[420, 640]} sizes="400px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-16">
+    <SectionHeading title="محاور المؤتمر" />
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {
+        conference.axes.map((axis, i) => (
+          <article class="reveal card-surface flex gap-3 p-5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-green text-sm font-bold text-white">{i + 1}</span>
+            <p class="text-sm leading-7">{axis}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="program" class="bg-brand-sand/50 py-16 dark:bg-brand-petrol-deep/30">
+    <div class="container-site">
+      <SectionHeading title="البرنامج الزمني" lead="جدول أولي قابل للتحديث." />
+      <div class="grid gap-6 lg:grid-cols-2">
+        {
+          conference.schedule.map((day) => (
+            <article class="reveal card-surface p-6">
+              <h3 class="font-display text-xl font-bold text-brand-green dark:text-brand-gold-soft">{day.day}</h3>
+              <p class="mt-1 text-xs text-brand-gold-deep">{day.date}</p>
+              <ul class="mt-4 space-y-2">
+                {day.items.map((item) => (
+                  <li class="flex gap-2 text-sm leading-7">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-green" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-16">
+    <SectionHeading title="المتحدثون" />
+    <div class="grid gap-5 md:grid-cols-3">
+      {
+        conference.speakers.map((s) => (
+          <article class="reveal card-surface p-6 text-center">
+            <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand-green to-brand-petrol font-display text-xl text-white">
+              {s.name.slice(0, 1)}
+            </div>
+            <h3 class="font-display font-bold text-brand-green dark:text-brand-gold-soft">{s.name}</h3>
+            <p class="mt-1 text-xs text-[var(--muted)]">{s.role}</p>
+            <p class="mt-3 text-sm">{s.topic}</p>
+            {s.placeholder && <p class="mt-2 text-[11px] text-brand-gold-deep">[متحدث تجريبي]</p>}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-site pb-8">
+    <div class="reveal grid items-center gap-8 overflow-hidden rounded-[2rem] border border-brand-green/10 lg:grid-cols-2 dark:border-brand-gold/10">
+      <Image src={confVisual} alt="هوية المؤتمر" class="h-full min-h-[260px] w-full object-cover" />
+      <div class="p-8">
+        <h2 class="font-display text-2xl font-bold text-brand-green dark:text-brand-gold-soft">الشركاء</h2>
+        <ul class="mt-4 space-y-2">
+          {conference.partners.map((p) => (
+            <li class="flex gap-2 text-sm leading-7">
+              <Icons name="globe" class="mt-1 h-4 w-4 text-brand-gold" />
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="register" class="container-site py-16">
+    <div class="reveal card-surface islamic-frame p-8 text-center sm:p-12">
+      <h2 class="font-display text-3xl font-bold text-brand-green dark:text-brand-gold-soft">التسجيل</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-8 text-[var(--muted)]">{conference.registration.note}</p>
+      <a href={`mailto:${conference.registration.email}?subject=${encodeURIComponent('اهتمام بالمؤتمر — LACFST')}`} class="btn-primary mt-6">
+        راسلنا للتسجيل المبكر
+      </a>
+      <p class="mt-3 text-xs text-[var(--muted)]">{site.phoneDisplay} · {site.email}</p>
+    </div>
+  </section>
+
+  <section class="container-site pb-20">
+    <SectionHeading title="الأرشيف" />
+    {
+      conference.archive.map((item) => (
+        <div class="reveal card-surface p-6">
+          <h3 class="font-display text-lg font-bold">{item.title}</h3>
+          <p class="mt-2 text-sm text-[var(--muted)]">{item.note}</p>
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>

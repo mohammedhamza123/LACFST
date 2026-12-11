@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B3C49"/>
+  <circle cx="980" cy="120" r="180" fill="#0F5132" opacity="0.5"/>
+  <circle cx="160" cy="520" r="220" fill="#0F5132" opacity="0.35"/>
+  <text x="80" y="250" fill="#C9A24B" font-size="42" font-family="Arial,sans-serif">LACFST</text>
+  <text x="80" y="330" fill="#F7F4EE" font-size="48" font-family="Arial,sans-serif">الجمعية الليبية للبصمة الكربونية والتحول المستدام</text>
+  <text x="80" y="400" fill="#D4B56A" font-size="28" font-family="Arial,sans-serif">نحو ليبيا منخفضة الكربون ومستقبل مستدام</text>
+</svg>
