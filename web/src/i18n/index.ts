@@ -15,3 +15,4 @@ export { getMembers, type LocalizedMember } from './members';
 export { getCommittees } from './committees';
 export { getMagazine } from './magazine';
 export { getActivitiesPage } from './activitiesPage';
+export { getVideos, type LocalizedVideo } from './videos';

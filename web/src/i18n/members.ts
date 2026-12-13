@@ -107,6 +107,14 @@ const enById: Record<
     cityEn: 'Libya',
     bioEn: 'IT expert on the Board of LACFST.',
   },
+  '14': {
+    roleEn: 'Media Production & Digital Design',
+    degreeEn: 'Visual content designer and video editor',
+    orgEn: 'Libyan Authority for Scientific Research',
+    cityEn: 'Libya',
+    bioEn:
+      'Leads media production and digital design for the association; visual content designer and video editor.',
+  },
 };
 
 export type LocalizedMember = {

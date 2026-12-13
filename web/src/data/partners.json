@@ -1,32 +1,40 @@
 [
   {
+    "id": "lasr",
+    "name": "الهيئة الليبية للبحث العلمي",
+    "nameEn": "Libyan Authority for Scientific Research",
+    "logo": "lasr.jpg",
+    "featured": true,
+    "placeholder": false
+  },
+  {
     "id": "lsdr",
     "name": "المركز الليبي لأبحاث التنمية المستدامة",
+    "nameEn": "Libyan Center for Sustainable Development Research",
     "placeholder": true
   },
   {
     "id": "academy-ajdabiya",
     "name": "الأكاديمية الليبية — فرع أجدابيا",
+    "nameEn": "Libyan Academy — Ajdabiya Branch",
     "placeholder": true
   },
   {
     "id": "biotech",
     "name": "المركز الليبي لبحوث التقنيات الحيوية",
+    "nameEn": "Libyan Biotechnology Research Center",
     "placeholder": true
   },
   {
     "id": "solar",
     "name": "المركز الليبي لبحوث ودراسات الطاقة الشمسية",
+    "nameEn": "Libyan Center for Solar Energy Research & Studies",
     "placeholder": true
   },
   {
     "id": "partner-5",
     "name": "شريك مؤسسي [تجريبي]",
-    "placeholder": true
-  },
-  {
-    "id": "partner-6",
-    "name": "شريك دولي [تجريبي]",
+    "nameEn": "Institutional partner [placeholder]",
     "placeholder": true
   }
 ]

@@ -4,6 +4,7 @@ import SectionHeading from './SectionHeading.astro';
 import Icons from './icons/Icons.astro';
 import type { Lang } from '../i18n/config';
 import { getMagazine, getSite, t } from '../i18n';
+import { withBase } from '../lib/paths';
 import cover from '../assets/magazine/issue-01-cover.jpeg';
 
 interface Props {
@@ -16,6 +17,7 @@ const magazine = getMagazine(lang);
 const site = getSite(lang);
 const issue = magazine.issues[0];
 const article = issue.featuredArticle;
+const issuePdf = issue.pdf ? withBase(issue.pdf) : null;
 const mailSubject = encodeURIComponent(copy.magazineMailSubject);
 const protectionTitle = lang === 'en' ? 'Protection before restoration' : 'الحماية قبل الاستعادة';
 const blueEconomyTitle = lang === 'en' ? 'Posidonia as a blue-economy asset' : 'البوسيدونيا كأصل في الاقتصاد الأزرق';
@@ -67,9 +69,23 @@ const coverAlt = lang === 'en' ? `Cover — ${issue.number}` : `غلاف ${issue
           ))
         }
       </ul>
-      <button type="button" class="btn-secondary mt-6 cursor-not-allowed opacity-70" disabled aria-disabled="true">
-        {copy.magazinePdfSoon}
-      </button>
+      {
+        issuePdf ? (
+          <a
+            href={issuePdf}
+            class="btn-primary mt-6"
+            download={`LACFST-magazine-issue-01.pdf`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.magazinePdfDownload}
+          </a>
+        ) : (
+          <button type="button" class="btn-secondary mt-6 cursor-not-allowed opacity-70" disabled aria-disabled="true">
+            {copy.magazinePdfSoon}
+          </button>
+        )
+      }
     </div>
   </div>
 </section>
@@ -195,7 +211,21 @@ const coverAlt = lang === 'en' ? `Cover — ${issue.number}` : `غلاف ${issue
                 <td class="px-4 py-4 font-semibold">{row.number}</td>
                 <td class="px-4 py-4">{row.date}</td>
                 <td class="px-4 py-4">{row.status}</td>
-                <td class="px-4 py-4 text-[var(--muted)]">{row.pdf ? 'PDF' : copy.magazineSoon}</td>
+                <td class="px-4 py-4">
+                  {row.pdf ? (
+                    <a
+                      href={withBase(row.pdf)}
+                      class="font-semibold text-brand-green underline-offset-4 hover:underline dark:text-brand-gold-soft"
+                      download
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {copy.magazinePdfOpen}
+                    </a>
+                  ) : (
+                    <span class="text-[var(--muted)]">{copy.magazineSoon}</span>
+                  )}
+                </td>
               </tr>
             ))
           }

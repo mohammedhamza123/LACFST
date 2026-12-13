@@ -1,4 +1,5 @@
 import type { Lang } from './config';
+import { field } from './localize';
 import siteAr from '../data/site.json';
 import activitiesAr from '../data/activities.json';
 import conferenceAr from '../data/conference.json';
@@ -302,8 +303,22 @@ export function getChairmanMessage(lang: Lang) {
   return lang === 'en' ? chairmanEn : chairmanAr;
 }
 
-export function getPartners() {
-  return partners;
+export type LocalizedPartner = {
+  id: string;
+  name: string;
+  logo?: string;
+  featured?: boolean;
+  placeholder?: boolean;
+};
+
+export function getPartners(lang: Lang = 'ar'): LocalizedPartner[] {
+  return partners.map((p) => ({
+    id: p.id,
+    name: field(lang, p as Record<string, unknown>, 'name'),
+    logo: 'logo' in p && typeof p.logo === 'string' ? p.logo : undefined,
+    featured: Boolean('featured' in p && p.featured),
+    placeholder: Boolean(p.placeholder),
+  }));
 }
 
 export function getNatureScenes(lang: Lang): NatureScene[] {

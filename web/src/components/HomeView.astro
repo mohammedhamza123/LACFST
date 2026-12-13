@@ -1,10 +1,12 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import SectionHeading from './SectionHeading.astro';
 import Icons from './icons/Icons.astro';
 import Counter from './Counter';
 import NatureDive from './NatureDive/NatureDive';
 import ChairmanMessage from './ChairmanMessage.astro';
+import MediaShowcase from './MediaShowcase.astro';
 import { type Lang } from '../i18n/config';
 import { getActivities, getConference, getPartners, getSite, t } from '../i18n';
 import { localePath } from '../lib/paths';
@@ -18,8 +20,21 @@ const { lang } = Astro.props;
 const site = getSite(lang);
 const copy = t(lang);
 const activities = getActivities(lang);
-const partners = getPartners();
+const partners = getPartners(lang);
+const featuredPartners = partners.filter((p) => p.featured && p.logo);
+const gridPartners = partners.filter((p) => !p.featured);
 const conference = getConference(lang);
+
+const partnerLogos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/partners/*.{jpg,jpeg,png,webp,svg}',
+  { eager: true },
+);
+
+function getPartnerLogo(filename?: string) {
+  if (!filename) return undefined;
+  const entry = Object.entries(partnerLogos).find(([path]) => path.endsWith(`/partners/${filename}`));
+  return entry?.[1].default;
+}
 ---
 
 <NatureDive client:load lang={lang} />
@@ -138,18 +153,71 @@ const conference = getConference(lang);
   </div>
 </section>
 
+<MediaShowcase lang={lang} compact />
+
 <section class="container-site pb-10">
   <SectionHeading eyebrow={copy.partnersEyebrow} title={copy.partnersTitle} lead={copy.partnersLead} />
+
+  {
+    featuredPartners.length > 0 && (
+      <div class="reveal mb-8 space-y-6">
+        {featuredPartners.map((p) => {
+          const logo = getPartnerLogo(p.logo);
+          if (!logo) return null;
+          return (
+            <figure class="relative overflow-hidden rounded-[2rem] border border-brand-green/10 bg-gradient-to-b from-white via-brand-sand/40 to-white px-6 py-10 text-center shadow-card dark:border-brand-gold/15 dark:from-brand-petrol-deep/80 dark:via-brand-petrol-deep/50 dark:to-brand-petrol-deep/80 sm:px-12 sm:py-14">
+              <div
+                class="pointer-events-none absolute inset-0 bg-leaf-pattern opacity-[0.12] dark:opacity-[0.08]"
+                aria-hidden="true"
+              />
+              <p class="relative text-[11px] font-semibold tracking-[0.22em] text-brand-gold-deep">
+                {copy.partnersFeatured}
+              </p>
+              <div class="relative mx-auto mt-6 flex max-w-3xl items-center justify-center rounded-[1.5rem] bg-white px-6 py-8 shadow-soft ring-1 ring-brand-green/10 dark:ring-brand-gold/15 sm:px-12 sm:py-10">
+                <Image
+                  src={logo}
+                  alt={p.name}
+                  class="h-auto w-full max-w-[34rem] object-contain"
+                  widths={[480, 720, 960]}
+                  sizes="(max-width:640px) 88vw, 544px"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="relative mx-auto mt-6 max-w-xl">
+                <p class="font-display text-xl font-bold text-brand-green dark:text-brand-gold-soft sm:text-2xl">
+                  {p.name}
+                </p>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    )
+  }
+
   <div class="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {
-      partners.map((p) => (
-        <div class="card-surface flex min-h-[110px] items-center justify-center px-4 py-6 text-center">
-          <div>
-            <p class="font-display text-sm font-bold text-brand-green dark:text-brand-gold-soft">{p.name}</p>
-            {p.placeholder && <p class="mt-1 text-[11px] text-brand-gold-deep">{copy.placeholderLogo}</p>}
+      gridPartners.map((p) => {
+        const logo = getPartnerLogo(p.logo);
+        return (
+          <div class="card-surface flex min-h-[110px] items-center justify-center px-4 py-6 text-center">
+            {logo ? (
+              <Image
+                src={logo}
+                alt={p.name}
+                class="max-h-28 w-auto max-w-full object-contain"
+                widths={[320, 480]}
+                sizes="(max-width:640px) 70vw, 240px"
+              />
+            ) : (
+              <div>
+                <p class="font-display text-sm font-bold text-brand-green dark:text-brand-gold-soft">{p.name}</p>
+                {p.placeholder && <p class="mt-1 text-[11px] text-brand-gold-deep">{copy.placeholderLogo}</p>}
+              </div>
+            )}
           </div>
-        </div>
-      ))
+        );
+      })
     }
   </div>
 </section>

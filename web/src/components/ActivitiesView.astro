@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import SectionHeading from './SectionHeading.astro';
 import Icons from './icons/Icons.astro';
+import MediaShowcase from './MediaShowcase.astro';
 import type { Lang } from '../i18n/config';
 import { getActivitiesPage } from '../i18n';
 import workshopImg from '../assets/gallery/0aaf839c-0679-4288-8bf2-a13a3b99c66d.jpg';
@@ -52,3 +53,5 @@ const page = getActivitiesPage(lang);
     </div>
   </div>
 </section>
+
+<MediaShowcase lang={lang} compact />

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "highlight-01",
+    "src": "/media/videos/highlight-01.mp4",
+    "title": "إضاءة إعلامية",
+    "titleEn": "Media spotlight",
+    "summary": "مقطع قصير من الإنتاج الإعلامي للجمعية الليبية للبصمة الكربونية والتحول المستدام.",
+    "summaryEn": "A short highlight from LACFST’s media production.",
+    "duration": "1:02"
+  },
+  {
+    "id": "highlight-02",
+    "src": "/media/videos/highlight-02.mp4",
+    "title": "من إنتاج الجمعية",
+    "titleEn": "Produced by the association",
+    "summary": "تغطية مرئية أوسع لأنشطة الجمعية ومسارات الاستدامة والتحول منخفض الكربون.",
+    "summaryEn": "An extended visual feature on the association’s work for sustainability and a low-carbon transition.",
+    "duration": "3:35"
+  }
+]

@@ -14,10 +14,10 @@ const magazineEn = {
       id: '01',
       number: 'Issue 1',
       date: '3 January 2026',
-      status: 'Ready for publication after approval',
-      statusNote: 'Issue 1 is ready for publication after scientific-board approval.',
+      status: 'Published — available to download',
+      statusNote: 'Issue 1 of Cultural Sustainability Magazine is now available as a PDF.',
       cover: magazineAr.issues[0].cover,
-      pdf: null,
+      pdf: magazineAr.issues[0].pdf,
       highlights: [
         'When the sea’s lung is blasted: Posidonia and the blue economy',
         'Culture’s role in reducing emissions',
