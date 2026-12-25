@@ -115,6 +115,13 @@ const enById: Record<
     bioEn:
       'Leads media production and digital design for the association; visual content designer and video editor.',
   },
+  '15': {
+    roleEn: 'Association Quality Management System Officer',
+    degreeEn: 'Professor',
+    orgEn: 'Faculty of Arts, Omar Al-Mukhtar University',
+    cityEn: 'Al-Bayda',
+    bioEn: 'Association Quality Management System Officer at the Faculty of Arts, Omar Al-Mukhtar University.',
+  },
 };
 
 export type LocalizedMember = {
