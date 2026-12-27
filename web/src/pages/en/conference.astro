@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import Icons from '../../components/icons/Icons.astro';
 import { getConference, t } from '../../i18n';
+import MediaShowcase from '../../components/MediaShowcase.astro';
 import { localePath, withBase } from '../../lib/paths';
 import confLogo from '../../assets/conference/448a4ecb-5845-4055-a8cb-2f67b0125236.jpg';
 
@@ -116,6 +117,15 @@ const copy = t(lang);
       </div>
     </div>
   </section>
+
+  <MediaShowcase
+    lang={lang}
+    compact
+    videos={conference.videos}
+    eyebrow={copy.conferenceEyebrow}
+    title="Watch the 2027 conference"
+    lead="A visual feature on the International Scientific Conference on Energy Transition & Green Industry — Misrata 2027."
+  />
 
   <section class="container-site py-16">
     <SectionHeading title="Registration" lead={conference.registration.note} />

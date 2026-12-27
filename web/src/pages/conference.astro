@@ -5,6 +5,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Icons from '../components/icons/Icons.astro';
 import conference from '../data/conference.json';
 import site from '../data/site.json';
+import MediaShowcase from '../components/MediaShowcase.astro';
 import { localePath, withBase } from '../lib/paths';
 import confLogo from '../assets/conference/448a4ecb-5845-4055-a8cb-2f67b0125236.jpg';
 import confVisual from '../assets/conference/8673daa9-f97b-4011-be56-aacab471c80a.jpg';
@@ -168,6 +169,15 @@ import confVisual from '../assets/conference/8673daa9-f97b-4011-be56-aacab471c80
       </div>
     </div>
   </section>
+
+  <MediaShowcase
+    lang="ar"
+    compact
+    videos={conference.videos}
+    eyebrow="فعاليات"
+    title="شاهد مؤتمر 2027"
+    lead="مقطع مرئي تعريفي بالمؤتمر العلمي الدولي للتحول الطاقي والصناعة الخضراء — مصراتة 2027."
+  />
 
   <section id="register" class="container-site py-16">
     <div class="reveal card-surface islamic-frame p-8 text-center sm:p-12">

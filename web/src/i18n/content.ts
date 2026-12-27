@@ -190,6 +190,16 @@ const conferenceEn = {
         'An international scientific platform on energy transition and green industry pathways.',
     },
   ],
+  videos: [
+    {
+      id: 'conference-2027',
+      src: '/media/videos/conference-2027.mp4',
+      title: 'Misrata Conference 2027',
+      summary:
+        'A visual feature on the International Scientific Conference on Energy Transition & Green Industry hosted in Misrata in 2027.',
+      duration: '1:30',
+    },
+  ],
   archive: [
     {
       title: 'Previous editions archive',

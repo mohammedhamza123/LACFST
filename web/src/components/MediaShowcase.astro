@@ -1,18 +1,23 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 import type { Lang } from '../i18n/config';
-import { getVideos, t } from '../i18n';
+import { getVideos, t, type LocalizedVideo } from '../i18n';
 import { withBase } from '../lib/paths';
 
 interface Props {
   lang: Lang;
   /** Compact spacing when embedded mid-page */
   compact?: boolean;
+  /** Override the default association videos (e.g. conference media) */
+  videos?: LocalizedVideo[];
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
 }
 
-const { lang, compact = false } = Astro.props;
+const { lang, compact = false, videos: videosProp, eyebrow, title, lead } = Astro.props;
 const copy = t(lang);
-const videos = getVideos(lang);
+const videos = videosProp ?? getVideos(lang);
 ---
 
 <section
@@ -22,7 +27,11 @@ const videos = getVideos(lang);
     'scroll-mt-24',
   ]}
 >
-  <SectionHeading eyebrow={copy.mediaEyebrow} title={copy.mediaTitle} lead={copy.mediaLead} />
+  <SectionHeading
+    eyebrow={eyebrow ?? copy.mediaEyebrow}
+    title={title ?? copy.mediaTitle}
+    lead={lead ?? copy.mediaLead}
+  />
 
   <div class="grid gap-8 lg:grid-cols-2">
     {
