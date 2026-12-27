@@ -13,8 +13,7 @@ npm install
 npm run dev
 ```
 
-افتح: http://localhost:4321
-
+ https://mohammedhamza123.github.io/LACFST/ 
 ```bash
 npm run build
 npm run preview
